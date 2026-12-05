@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Runtime & sensitive local artifacts (NEVER commit)
+client_settings.json
+my_schedule.json
+schedule.json
+server.log
+certs/
+reports/
+shared_folder/
+*.part
+*.tmp
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

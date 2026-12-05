@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dcn-collaboration-suite
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DCN_ADMIN_CODE
+        generateValue: true

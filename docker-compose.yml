@@ -1,0 +1,98 @@
+services:
+  dcn-web-platform:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - DCN_ENABLE_DOCS=0
+      - DCN_ACCESS_CODE=${DCN_ACCESS_CODE:-}
+      - DCN_MAX_PEERS_PER_ROOM=${DCN_MAX_PEERS_PER_ROOM:-16}
+      - DCN_TURN_URL=${DCN_TURN_URL:-}
+      - DCN_TURN_SECRET=${DCN_TURN_SECRET:-}
+      - DCN_ALLOWED_HOSTS=${DCN_ALLOWED_HOSTS:-}
+      - DCN_ALLOWED_ORIGINS=${DCN_ALLOWED_ORIGINS:-}
+    # Kernel-enforced zero-storage & least-privilege container sandbox
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 128
+    networks:
+      - dcn_isolated
+    restart: unless-stopped
+
+  dcn-tls-lan-server:
+    build: .
+    command: ["python", "server.py"]
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+      - "5002:5002"
+    environment:
+      - DCN_ACCESS_CODE=${DCN_ACCESS_CODE:-}
+      - DCN_ADMIN_CODE=${DCN_ADMIN_CODE:-demo-admin}
+      - DCN_REQUIRE_SESSION_TOKEN=1
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 128
+    volumes:
+      - dcn_certs:/app/certs
+      - dcn_shared:/app/shared_folder
+      - dcn_reports:/app/reports
+    networks:
+      - dcn_isolated
+    restart: unless-stopped
+
+  # Optional self-hosted LiveKit SFU for 1080p60 hardware-encoded 10-16+ peer WAN calls:
+  # docker compose --profile sfu up -d
+  livekit:
+    image: livekit/livekit-server:latest
+    profiles: ["sfu"]
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+    command: --dev --bind 0.0.0.0
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - dcn_isolated
+    restart: unless-stopped
+
+  # Optional self-hosted coturn TURN server for strict symmetric NATs:
+  # docker compose --profile turn up -d
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    profiles: ["turn"]
+    network_mode: host
+    command:
+      - "-n"
+      - "--log-file=stdout"
+      - "--use-auth-secret"
+      - "--static-auth-secret=${DCN_TURN_SECRET:-change-me-turn-secret}"
+      - "--realm=${DCN_TURN_REALM:-dcn.local}"
+      - "--min-port=49160"
+      - "--max-port=49200"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  dcn_isolated:
+    driver: bridge
+
+volumes:
+  dcn_certs:
+  dcn_shared:
+  dcn_reports:

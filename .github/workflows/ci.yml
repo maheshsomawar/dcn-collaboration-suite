@@ -1,0 +1,24 @@
+name: CI & Security Audit
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt httpx numpy pillow pytest
+      - name: Syntax check
+        run: python -m py_compile certs.py common.py server.py client.py meeting.py web_app.py benchmark.py security_audit.py
+      - name: Run unit & 12-peer integration tests
+        run: pytest -v tests/
+      - name: Run automated OWASP/NIST security audit
+        run: python security_audit.py

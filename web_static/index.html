@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="linen">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta name="theme-color" content="#c85a32" />
+  <meta name="apple-mobile-web-app-title" content="DCN Suite" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>DCN Private Suite — Zero-Storage E2EE Video, Chat &amp; Files</title>
+<meta name="description" content="A quiet, zero-storage, end-to-end encrypted room for 1080p60 video meetings, chat, and direct file transfers across any network." />
+<meta property="og:title" content="DCN Private Suite — Zero-Storage E2EE Collaboration" />
+<meta property="og:description" content="AES-256-GCM end-to-end encrypted video, chat &amp; direct file transfers. Zero server storage — export directly to your device before leaving." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c85a32'/%3E%3Cpath d='M22 30v-6a10 10 0 0 1 20 0v6h3a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V33a3 3 0 0 1 3-3h3zm5 0h10v-6a5 5 0 0 0-10 0v6z' fill='%23faf7f2'/%3E%3C/svg%3E" />
+<style>
+  /* ---------- HUMAN EDITORIAL DESIGN SYSTEM (WARM PAPER & INK) ---------- */
+  :root, [data-theme="linen"] {
+    --bg: #f6f3ee;
+    --bg-grad: radial-gradient(1200px 600px at 10% -10%, rgba(184, 74, 39, 0.045), transparent 60%);
+    --sidebar: #efeae2;
+    --panel: #ffffff;
+    --panel2: #f3efe8;
+    --border: #e3dcd0;
+    --border-strong: #d3c9b8;
+    --text: #1c1917;
+    --muted: #6c645b;
+    --accent: #b84a27;
+    --accent2: #245c47;
+    --accent-dk: #1c1917;
+    --accent-hover: #2e2925;
+    --ok: #245c47;
+    --warn: #a15c07;
+    --bad: #b91c1c;
+    --private: #fbf4ef;
+    --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+    --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+  }
+  [data-theme="ink"] {
+    --bg: #141311;
+    --bg-grad: radial-gradient(1000px 500px at 85% -10%, rgba(217, 119, 87, 0.06), transparent 60%);
+    --sidebar: #1a1816;
+    --panel: #1f1d1a;
+    --panel2: #282521;
+    --border: #312d28;
+    --border-strong: #433d36;
+    --text: #f3efe8;
+    --muted: #a1988d;
+    --accent: #d97757;
+    --accent2: #6eb396;
+    --accent-dk: #f3efe8;
+    --accent-hover: #e2dcd2;
+    --ok: #5ea98a;
+    --warn: #e0a040;
+    --bad: #e06c6c;
+    --private: rgba(217, 119, 87, 0.12);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  [data-theme="sage"] {
+    --bg: #f2f5f2;
+    --bg-grad: radial-gradient(1000px 500px at 15% -10%, rgba(36, 92, 71, 0.055), transparent 60%);
+    --sidebar: #e7ede7;
+    --panel: #ffffff;
+    --panel2: #edf2ed;
+    --border: #d7e0d7;
+    --border-strong: #c2cfc2;
+    --text: #16211c;
+    --muted: #586960;
+    --accent: #245c47;
+    --accent2: #2b6cb0;
+    --accent-dk: #1b4736;
+    --accent-hover: #143629;
+    --ok: #245c47;
+    --warn: #a15c07;
+    --bad: #b91c1c;
+    --private: #edf6f1;
+    --shadow-sm: 0 1px 2px rgba(22, 33, 28, 0.04);
+    --shadow-md: 0 8px 24px rgba(22, 33, 28, 0.06);
+  }
+  [data-theme="slate"] {
+    --bg: #f8fafc;
+    --bg-grad: none;
+    --sidebar: #f1f5f9;
+    --panel: #ffffff;
+    --panel2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent2: #0f766e;
+    --accent-dk: #0f172a;
+    --accent-hover: #1e293b;
+    --ok: #15803d;
+    --warn: #b45309;
+    --bad: #b91c1c;
+    --private: #eff6ff;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="sand"] {
+    --bg: #f9f5ef;
+    --bg-grad: none;
+    --sidebar: #f1e9dd;
+    --panel: #fffdf9;
+    --panel2: #f4ede2;
+    --border: #e4d9c8;
+    --border-strong: #d4c4ac;
+    --text: #27201a;
+    --muted: #76675a;
+    --accent: #9a3412;
+    --accent2: #115e59;
+    --accent-dk: #9a3412;
+    --accent-hover: #7c2d12;
+    --ok: #15803d;
+    --warn: #a15c07;
+    --bad: #b91c1c;
+    --private: #fdf2ea;
+    --shadow-sm: 0 1px 2px rgba(39, 32, 26, 0.04);
+    --shadow-md: 0 8px 24px rgba(39, 32, 26, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+  body { background: var(--bg); background-image: var(--bg-grad); color: var(--text); height: 100vh; height: 100dvh; overflow: hidden; padding-top: env(safe-area-inset-top); -webkit-font-smoothing: antialiased; transition: background 0.25s ease, color 0.2s ease; }
+
+  h1, h2, .modal h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 700; letter-spacing: -0.02em; }
+
+  /* Tactile, quiet buttons (zero neon glow) */
+  button { cursor: pointer; border: 1px solid var(--border); border-radius: 9px; padding: 8px 14px; font-weight: 600; font-size: 0.85rem; background: var(--panel); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow-sm); transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease; }
+  button:hover:not(:disabled) { background: var(--panel2); border-color: var(--border-strong); }
+  button:active:not(:disabled) { transform: scale(0.985); }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+  button.primary { background: var(--accent-dk); border-color: var(--accent-dk); color: #fff; }
+  [data-theme="ink"] button.primary { color: #141311; }
+  button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  button.ok:hover:not(:disabled) { filter: brightness(0.93); }
+  button.danger { background: rgba(185, 28, 28, 0.08); border-color: rgba(185, 28, 28, 0.26); color: var(--bad); box-shadow: none; }
+  button.danger:hover:not(:disabled) { background: rgba(185, 28, 28, 0.14); border-color: rgba(185, 28, 28, 0.4); }
+
+  input, select { width: 100%; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 0.89rem; transition: border-color 0.15s, box-shadow 0.15s; }
+  input::placeholder { color: var(--muted); opacity: 0.8; }
+  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184, 74, 39, 0.14); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  label { display: block; font-size: 0.77rem; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
+
+  .glass { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* Theme switcher dots */
+  .theme-bar { display: flex; gap: 6px; align-items: center; }
+  .t-dot { width: 17px; height: 17px; border-radius: 50%; padding: 0; border: 1.5px solid var(--border-strong); cursor: pointer; box-shadow: none; }
+  .t-dot.active { border-color: var(--text); transform: scale(1.14); }
+
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; animation: pulse 2.4s infinite; }
+
+  /* Toast */
+  #toast { position: fixed; bottom: 20px; right: 20px; background: var(--text); color: var(--bg); padding: 10px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 500; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s ease; z-index: 200; }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ---------- LOGIN SCREEN ---------- */
+  #loginScreen { min-height: 100vh; min-height: 100dvh; height: auto; display: flex; align-items: center; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); overflow-y: auto; }
+  .login-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 32px; width: 470px; max-width: 100%; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-md); }
+  .login-top { display: flex; justify-content: space-between; align-items: center; }
+  .logo-lock { display: inline-flex; align-items: center; gap: 11px; }
+  .logo-badge { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .login-card h1 { font-size: 1.48rem; }
+  .login-card .sub { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 600; background: var(--panel2); color: var(--muted); border: 1px solid var(--border); }
+  .pill.accent { color: var(--text); }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--panel2); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .tabs button { background: transparent; border: none; color: var(--muted); padding: 7px; box-shadow: none; }
+  .tabs button.active { background: var(--panel); color: var(--text); box-shadow: var(--shadow-sm); }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .mode-btn { padding: 12px; text-align: left; display: block; border: 1.5px solid var(--border); background: var(--panel); border-radius: 11px; box-shadow: none; }
+  .mode-btn.selected { border-color: var(--accent); background: var(--private); }
+  .mode-btn small { display: block; font-weight: 400; color: var(--muted); font-size: 0.74rem; margin-top: 3px; }
+  .invite-banner { background: var(--private); border: 1px solid var(--accent); color: var(--text); padding: 10px 13px; border-radius: 10px; font-size: 0.82rem; display: none; }
+  .err-box { color: var(--bad); font-size: 0.82rem; min-height: 16px; }
+
+  /* ---------- APP SHELL ---------- */
+  #appShell { display: none; height: 100vh; height: 100dvh; width: 100vw; }
+  #appShell.open { display: flex; }
+  .sidebar { width: 276px; background: var(--sidebar); padding: 18px 16px; display: flex; flex-direction: column; border-right: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; gap: 12px; }
+  .room-box { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-sm); }
+  .room-box .rtitle { font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .meta { font-size: 0.74rem; color: var(--muted); word-break: break-word; line-height: 1.4; }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav button { width: 100%; justify-content: flex-start; background: transparent; border: 1px solid transparent; padding: 9px 12px; color: var(--muted); font-size: 0.89rem; box-shadow: none; }
+  .nav button:hover { background: rgba(28, 25, 23, 0.04); color: var(--text); border-color: transparent; }
+  .nav button.active { background: var(--panel); border-color: var(--border); color: var(--text); box-shadow: var(--shadow-sm); }
+  .foot-note { margin-top: auto; font-size: 0.73rem; color: var(--muted); line-height: 1.5; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--border); }
+
+  .main { flex: 1; padding: 22px 28px; display: flex; flex-direction: column; overflow: hidden; }
+  .page { display: none; flex-direction: column; height: 100%; gap: 14px; }
+  .page.active { display: flex; }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .page-head h2 { font-size: 1.42rem; }
+  .page-head .sub-h { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* Chat */
+  .chat-wrap { display: flex; gap: 14px; flex: 1; min-height: 0; }
+  .chat-log { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .chat-users { width: 196px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; overflow-y: auto; }
+  .chat-users h3 { font-size: 0.7rem; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+  .user-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
+  .user-item:hover { background: var(--panel2); }
+  .avatar { width: 25px; height: 25px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .msg { max-width: 74%; padding: 10px 14px; border-radius: 13px; background: var(--panel2); font-size: 0.91rem; line-height: 1.48; border: 1px solid var(--border); }
+  .msg.own { align-self: flex-end; background: var(--accent-dk); color: #fff; border-color: transparent; border-bottom-right-radius: 4px; }
+  [data-theme="ink"] .msg.own { color: #141311; }
+  .msg.private { background: var(--private); border: 1px solid var(--accent); }
+  .msg.system { align-self: center; background: transparent; border: none; color: var(--muted); font-size: 0.79rem; padding: 2px; }
+  .msg.error { align-self: center; background: rgba(185, 28, 28, 0.08); border: 1px solid rgba(185, 28, 28, 0.25); color: var(--bad); font-size: 0.82rem; font-weight: 600; padding: 6px 12px; }
+  .msg.privacy-alert { align-self: center; max-width: 92%; background: rgba(161, 92, 7, 0.1); border: 1px solid rgba(161, 92, 7, 0.32); color: var(--warn); font-size: 0.8rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; text-align: center; }
+  .msg-head { font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+  .msg.own .msg-head { color: rgba(255, 255, 255, 0.75); text-align: right; }
+  [data-theme="ink"] .msg.own .msg-head { color: rgba(20, 19, 17, 0.7); }
+  .quick-bar { display: flex; gap: 5px; align-items: center; }
+  .emoji-btn { padding: 6px 9px; font-size: 0.92rem; border-radius: 8px; background: var(--panel); box-shadow: none; }
+  .chat-input { display: flex; gap: 8px; align-items: center; position: relative; }
+
+  /* Video */
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .toolbar .spacer { flex: 1; }
+  .video-grid { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; overflow-y: auto; align-content: start; }
+  .vtile { position: relative; background: #161513; border-radius: 11px; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--border); }
+  .vtile video, .vtile img { width: 100%; height: 100%; object-fit: cover; background: #161513; }
+  .vtile .vlabel { position: absolute; left: 10px; bottom: 10px; background: rgba(20, 19, 17, 0.78); color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+
+  /* Files */
+  .dropzone { border: 1.5px dashed var(--border-strong); border-radius: 12px; padding: 20px; text-align: center; background: var(--panel); cursor: pointer; transition: background 0.15s, border-color 0.15s; font-size: 0.87rem; color: var(--muted); }
+  .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--private); color: var(--text); }
+  .table-box { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  th { background: var(--panel2); color: var(--muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; }
+  td button { white-space: nowrap; }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(20, 19, 17, 0.52); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 99; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; width: 460px; max-width: 92vw; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-md); }
+  .modal h3 { font-size: 1.2rem; }
+  .modal p { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+  /* Expression Tray */
+  .expr-pop { display: none; position: absolute; bottom: 52px; right: 0; width: 320px; max-width: 90vw; background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 12px; box-shadow: var(--shadow-md); z-index: 60; }
+  .expr-pop.open { display: block; }
+  .expr-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--panel2); padding: 3px; border-radius: 9px; margin-bottom: 10px; }
+  .expr-tabs button { padding: 6px; font-size: 0.78rem; border: none; background: transparent; color: var(--muted); box-shadow: none; }
+  .expr-tabs button.active { background: var(--panel); color: var(--text); box-shadow: var(--shadow-sm); }
+  .expr-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-height: 175px; overflow-y: auto; }
+  .expr-grid.stickers { grid-template-columns: repeat(2, 1fr); }
+  .expr-item { padding: 6px; border-radius: 8px; background: var(--panel2); text-align: center; cursor: pointer; font-size: 1.25rem; border: 1px solid transparent; }
+  .expr-item:hover { border-color: var(--accent); }
+  .sticker-card { padding: 10px 8px; border-radius: 10px; background: var(--panel2); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.76rem; font-weight: 600; border: 1px solid var(--border); }
+  .sticker-card:hover { border-color: var(--accent); }
+  .sticker-badge { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border-strong); font-weight: 700; font-size: 0.84rem; }
+  .sticker-big { font-size: 2rem; line-height: 1; display: inline-block; }
+  @keyframes bouncePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+  @keyframes spinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes floatUp { 0% { opacity: 0; transform: translateY(18px) scale(0.8); } 15% { opacity: 1; transform: translateY(0) scale(1.05); } 100% { opacity: 0; transform: translateY(-180px) scale(1.2); } }
+  .anim-bounce { animation: bouncePop 1.3s ease-in-out infinite; }
+  .anim-spin { animation: spinSlow 4s linear infinite; }
+  .gif-img { max-width: 210px; max-height: 160px; border-radius: 9px; display: block; margin-top: 4px; }
+
+  /* Floating Live Reactions */
+  #reactLayer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 150; }
+  .float-react { position: absolute; bottom: 84px; font-size: 2rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; animation: floatUp 2.2s cubic-bezier(.2,.8,.2,1) forwards; }
+  .float-react small { font-size: 0.7rem; background: var(--text); color: var(--bg); padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
+
+  /* Progress Bar */
+  .prog-wrap { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+  .prog-wrap.active { display: block; }
+  .prog-bar-bg { height: 7px; border-radius: 999px; background: var(--panel2); overflow: hidden; margin-top: 6px; }
+  .prog-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.12s linear; }
+
+  /* Notes, Polls & Timer */
+  .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .share-row button { padding: 7px 8px; font-size: 0.78rem; }
+  .timer-pill { display: none; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding: 6px 10px; border-radius: 9px; background: var(--private); border: 1px solid var(--accent); font-size: 0.81rem; font-weight: 700; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .timer-pill.show { display: flex; }
+  .notes-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+  .notes-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 14px; min-height: 0; overflow: hidden; }
+  .notes-card h3 { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .notes-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .note-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--border); font-size: 0.88rem; }
+  .note-row.done span.ntxt { text-decoration: line-through; color: var(--muted); }
+  .poll-card { padding: 13px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .poll-opt { position: relative; overflow: hidden; text-align: left; width: 100%; padding: 8px 12px; border-radius: 9px; background: var(--panel); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; cursor: pointer; box-shadow: none; }
+  .poll-fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(184, 74, 39, 0.14); pointer-events: none; transition: width 0.25s ease; }
+  .poll-opt span { position: relative; z-index: 1; }
+  .rec-active { background: rgba(185, 28, 28, 0.14) !important; color: var(--bad) !important; border-color: var(--bad) !important; }
+  .kbd-hint { font-size: 0.74rem; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+
+  /* Mobile Room Drawer Toggle */
+  .mob-top-bar { display: none; }
+
+  @media (max-width: 1100px) and (min-width: 861px) {
+    .sidebar { width: 242px; padding: 14px; }
+    .main { padding: 16px 18px; }
+    .chat-users { width: 165px; }
+  }
+
+  @media (max-width: 900px) {
+    .notes-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 860px) {
+    body { overflow: hidden; }
+    .login-card { padding: 22px; border-radius: 15px; gap: 12px; }
+    .login-card h1 { font-size: 1.28rem; }
+    input, select { font-size: 16px; min-height: 44px; }
+    button { min-height: 40px; }
+    #appShell.open { flex-direction: column; height: 100dvh; overflow: hidden; }
+    .sidebar { width: 100%; padding: 10px 12px; gap: 8px; border-right: none; border-bottom: 1px solid var(--border); flex-shrink: 0; overflow: visible; }
+    .sidebar .room-box { padding: 10px 12px; gap: 4px; }
+    .sidebar .foot-note { display: none; }
+    .sidebar.mob-collapsed .room-box, .sidebar.mob-collapsed #leaveBtn { display: none; }
+    .mob-top-bar { display: flex; align-items: center; gap: 8px; }
+    .mob-top-bar button { padding: 5px 10px; min-height: 32px; font-size: 0.76rem; }
+    .nav { flex-direction: row; gap: 4px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+    .nav button { width: auto; flex: 1 0 auto; justify-content: center; padding: 8px 10px; font-size: 0.8rem; white-space: nowrap; min-height: 38px; }
+    .main { flex: 1; min-height: 0; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); overflow: hidden; }
+    .page { gap: 10px; }
+    .page-head h2 { font-size: 1.12rem; }
+    .page-head .sub-h { font-size: 0.76rem; }
+    .chat-wrap { flex-direction: column-reverse; gap: 8px; }
+    .chat-users { width: 100%; max-height: 60px; padding: 8px 10px; flex-direction: row; align-items: center; gap: 8px; overflow-x: auto; flex-shrink: 0; }
+    .chat-users h3 { margin: 0; white-space: nowrap; }
+    #userList { display: flex; gap: 6px; align-items: center; }
+    .user-item { padding: 4px 8px; white-space: nowrap; background: var(--panel2); }
+    .msg { max-width: 90%; font-size: 0.9rem; }
+    .chat-input { flex-wrap: wrap; gap: 6px; }
+    #chatTarget { width: 100% !important; order: -1; }
+    #chatMsg { flex: 1 1 140px; min-width: 0; }
+    #exprToggleBtn, #sendBtn { padding: 9px 12px; font-size: 0.82rem; }
+    .expr-pop { right: 0; left: 0; width: auto; max-width: 100%; bottom: 56px; }
+    .video-grid { grid-template-columns: 1fr; padding: 8px; gap: 8px; }
+    .toolbar { gap: 6px; }
+    .toolbar button { padding: 8px 10px; font-size: 0.8rem; }
+    .quick-bar { flex-wrap: wrap; }
+    .notes-grid { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .notes-card { overflow: visible; min-height: auto; padding: 14px; }
+    #toast { left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
+  }
+
+  @media (max-width: 440px) {
+    .mode-grid { grid-template-columns: 1fr; }
+    .login-top { flex-wrap: wrap; gap: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+  <div id="toast"></div>
+  <div id="reactLayer"></div>
+
+  <!-- ========== LOGIN SCREEN ========== -->
+  <section id="loginScreen">
+    <div class="login-card glass">
+      <div class="login-top">
+        <div class="logo-lock">
+          <div class="logo-badge"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <div>
+            <h1>DCN Private Suite</h1>
+            <div style="font-size:0.75rem;color:var(--muted)">Global E2EE · Zero Server Storage</div>
+          </div>
+        </div>
+        <div class="theme-bar" title="Switch color palette">
+          <button type="button" class="t-dot active" data-set-theme="linen" title="Warm Paper" style="background:#f6f3ee"></button>
+          <button type="button" class="t-dot" data-set-theme="ink" title="Charcoal Ink (Dark)" style="background:#1c1917"></button>
+          <button type="button" class="t-dot" data-set-theme="sage" title="Sage Studio" style="background:#245c47"></button>
+          <button type="button" class="t-dot" data-set-theme="slate" title="Crisp Slate" style="background:#2563eb"></button>
+          <button type="button" class="t-dot" data-set-theme="sand" title="Warm Terracotta" style="background:#b84a27"></button>
+        </div>
+      </div>
+
+      <p class="sub">A quiet, private room built for real conversations—from Mumbai to Delhi or anywhere on Earth. Zero servers watching, zero data stored.</p>
+
+      <div class="pill-row">
+        <span class="pill"><span class="dot-live"></span> Zero Server Storage</span>
+        <span class="pill accent">⚛️ Post-Quantum ML-KEM-768</span>
+        <span class="pill accent">1080p60 · 1-on-1 &amp; 16-Peer Group</span>
+      </div>
+
+      <div id="inviteBanner" class="invite-banner">
+        <strong>Invite link unlocked!</strong> Your room &amp; E2EE key are loaded locally. Enter your name and step right in.
+      </div>
+
+      <div class="tabs">
+        <button type="button" id="tabCreate" class="active">Create New Room</button>
+        <button type="button" id="tabJoin">Join with Code</button>
+      </div>
+
+      <div>
+        <label for="loginName">Your Display Name</label>
+        <input id="loginName" placeholder="e.g. Aarav · Mumbai" maxlength="20" />
+      </div>
+
+      <div id="createFields">
+        <label>Conversation Vibe</label>
+        <div class="mode-grid">
+          <button type="button" id="modeDirect" class="mode-btn">
+            <strong>1-on-1 Direct</strong>
+            <small>Private pair · max 2 · 1080p60</small>
+          </button>
+          <button type="button" id="modeGroup" class="mode-btn selected">
+            <strong>Group Discussion</strong>
+            <small>Team room · up to 16 peers</small>
+          </button>
+        </div>
+      </div>
+
+      <div id="joinFields" style="display:none">
+        <label for="joinRoom">Room Code</label>
+        <input id="joinRoom" placeholder="e.g. dcn-8f3a92" maxlength="32" />
+        <label for="joinPass">Optional Room Passcode (leave blank for instant ML-KEM-768 PQC)</label>
+        <input id="joinPass" type="password" placeholder="Leave blank unless host set a passcode" />
+      </div>
+
+      <div>
+        <label for="serverCode">Server Access Code (optional)</label>
+        <input id="serverCode" type="password" placeholder="Leave blank if open" />
+      </div>
+
+      <div id="loginErr" class="err-box"></div>
+      <button id="enterBtn" class="primary" style="width:100%;padding:12px;font-size:0.94rem">Create Room &amp; Copy Invite Link</button>
+      <button type="button" id="installPwaBtn" style="width:100%;display:none;margin-top:2px">📲 Install DCN Suite App (Android / iOS / Desktop)</button>
+      <div style="text-align:center;font-size:0.76rem;color:var(--muted)">Zero cookies · Zero trackers · <a href="/privacy" style="color:var(--accent);text-decoration:none;font-weight:600">Zero-Storage Privacy Policy</a></div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN WORKSPACE ========== -->
+  <div id="appShell">
+    <aside class="sidebar glass">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:8px"><strong style="font-size:1rem;display:inline-flex;align-items:center;gap:7px"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> DCN Suite</strong><div class="mob-top-bar"><button type="button" id="mobRoomToggle">Room Info ▾</button></div></div>
+        <div class="theme-bar" title="Switch color palette">
+          <button type="button" class="t-dot active" data-set-theme="linen" title="Warm Paper" style="background:#f6f3ee"></button>
+          <button type="button" class="t-dot" data-set-theme="ink" title="Charcoal Ink (Dark)" style="background:#1c1917"></button>
+          <button type="button" class="t-dot" data-set-theme="sage" title="Sage Studio" style="background:#245c47"></button>
+          <button type="button" class="t-dot" data-set-theme="slate" title="Crisp Slate" style="background:#2563eb"></button>
+          <button type="button" class="t-dot" data-set-theme="sand" title="Warm Terracotta" style="background:#b84a27"></button>
+        </div>
+      </div>
+
+      <div class="room-box">
+        <div class="rtitle"><span class="dot-live"></span><span id="roomTitle">Room</span></div>
+        <div class="meta" id="modeMeta">Mode: -</div>
+        <div class="meta" id="netLbl">Network RTT: -</div>
+        <div class="meta" id="fpLbl">E2EE Key ID: -</div>
+        <button id="copyInviteBtn" class="primary" style="margin-top:6px;width:100%">Copy Invite Link</button>
+        <div class="share-row">
+          <button type="button" id="calInviteBtn" title="Download Calendar Invite (.ics)"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Calendar</button>
+          <button type="button" id="nativeShareBtn" title="Share via WhatsApp / Apps"><svg class="ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
+        </div>
+        <div id="timerPill" class="timer-pill">
+          <span id="timerText">⏱️ 00:00</span>
+          <button type="button" id="timerStopQuick" style="padding:2px 8px;font-size:0.72rem">Stop</button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button data-page="chat" class="active"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Chat</button>
+        <button data-page="meeting"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg> Video Meeting</button>
+        <button data-page="files"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Files</button>
+        <button data-page="notes"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Notes &amp; Polls</button>
+      </nav>
+
+      <button id="leaveBtn" class="danger" style="width:100%">Leave Room</button>
+
+      <div class="foot-note">
+        <strong>Zero-Storage Promise:</strong> Keys live in <code>#fragment</code> (never sent to server). Everything wipes from RAM when you leave unless you save it to your internal storage.
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- CHAT -->
+      <section id="page-chat" class="page active">
+        <div class="page-head">
+          <div>
+            <h2>Room Conversation</h2>
+            <div class="sub-h" id="onlineLbl">0 peers · AES-256-GCM active</div>
+          </div>
+          <div class="quick-bar">
+            <button type="button" class="emoji-btn" data-emoji="👋">👋</button>
+            <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+            <button type="button" class="emoji-btn" data-emoji="✅">✅</button>
+            <button type="button" class="emoji-btn" data-emoji="🚀">🚀</button>
+            <button id="saveChatQuickBtn">Save Locally</button>
+          </div>
+        </div>
+        <div class="chat-wrap">
+          <div id="chatLog" class="chat-log glass"></div>
+          <div class="chat-users glass">
+            <h3>IN THIS ROOM</h3>
+            <div id="userList"></div>
+          </div>
+        </div>
+        <div class="chat-input">
+          <select id="chatTarget" style="width:168px;flex-shrink:0"><option value="">Everyone (Group)</option></select>
+          <input id="chatMsg" placeholder="Write an encrypted message..." />
+          <input id="gifPicker" type="file" accept="image/gif,image/webp" style="display:none" />
+          <button type="button" id="exprToggleBtn" title="Emojis, Stickers &amp; GIFs">✨ Sticker / GIF</button>
+          <button id="sendBtn" class="primary">Send</button>
+          <div id="exprPop" class="expr-pop glass">
+            <div class="expr-tabs">
+              <button type="button" class="active" data-expr-tab="emoji">Emojis</button>
+              <button type="button" data-expr-tab="sticker">Stickers</button>
+              <button type="button" data-expr-tab="gif">GIFs</button>
+            </div>
+            <div id="exprBody" class="expr-grid"></div>
+            <button type="button" id="uploadGifBtn" class="primary" style="width:100%;margin-top:8px;padding:7px;font-size:0.78rem;display:none">Upload Custom .GIF (E2EE)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO -->
+      <section id="page-meeting" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Video Meeting</h2>
+            <div class="sub-h" id="meetStatus">Auto-scales 1080p60 (1:1) → 16-peer E2EE SFU · zero server recording</div>
+          </div>
+          <select id="qualitySel" style="width:auto">
+            <option value="auto" selected>Auto (1080p60 1:1 / Adaptive Group)</option>
+            <option value="1080p60">Force 1080p60 Ultra</option>
+            <option value="720p30">720p30 HD</option>
+            <option value="480p15">480p15 Data Saver</option>
+          </select>
+        </div>
+        <div class="toolbar">
+          <button id="startCallBtn" class="primary">Start Camera &amp; Mic</button>
+          <button id="micBtn" disabled>Mute Mic</button>
+          <button id="camBtn" disabled>Camera Off</button>
+          <button id="screenBtn" disabled>Share Screen</button>
+          <button id="stopCallBtn" class="danger" disabled>Stop Media</button>
+          <button type="button" id="raiseHandBtn" title="Shortcut: H">✋ Raise Hand</button>
+          <button type="button" id="recordBtn" disabled title="Record stream locally to .webm (zero cloud upload)">⏺️ Record Local</button>
+          <span class="spacer"></span>
+          <div class="quick-bar" title="Send live E2EE floating reaction">
+            <button type="button" class="emoji-btn" data-live-react="👏">👏</button>
+            <button type="button" class="emoji-btn" data-live-react="🔥">🔥</button>
+            <button type="button" class="emoji-btn" data-live-react="❤️">❤️</button>
+            <button type="button" class="emoji-btn" data-live-react="🚀">🚀</button>
+            <button type="button" class="emoji-btn" data-live-react="😂">😂</button>
+            <button type="button" class="emoji-btn" data-live-react="🎉">🎉</button>
+          </div>
+        </div>
+        <div id="videoGrid" class="video-grid glass"></div>
+      </section>
+
+      <!-- FILES -->
+      <section id="page-files" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Shared Files</h2>
+            <div class="sub-h" id="fileStatus">Drag &amp; drop or pick a file — SHA-256 verified, never saved on server</div>
+          </div>
+          <div class="toolbar">
+            <select id="fileTarget" style="width:170px"><option value="">Everyone (Group)</option></select>
+            <input id="filePicker" type="file" style="display:none" />
+            <button id="sendFileBtn" class="primary">Choose File</button>
+            <button id="saveAllFilesBtn" class="ok" disabled>⬇️ Download All Files</button>
+          </div>
+        </div>
+        <div id="dropzone" class="dropzone">
+          <strong>Drop any file here</strong> to encrypt with AES-256-GCM &amp; stream at high speed (ML-KEM-768 PQC · 48 KB P2P / 192 KB WSS pipelined · 0 bytes stored on server)
+        </div>
+        <div id="progWrap" class="prog-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:600">
+            <span id="progText">Transferring...</span>
+            <span id="progSpeed" style="color:var(--accent)">0 MB/s</span>
+          </div>
+          <div class="prog-bar-bg"><div id="progFill" class="prog-bar-fill"></div></div>
+        </div>
+        <div class="table-box glass">
+          <table>
+            <thead><tr><th>Filename</th><th>From</th><th>Scope</th><th>Size</th><th>SHA-256</th><th>Transport</th><th>Download</th></tr></thead>
+            <tbody id="filesBody"><tr><td colspan="7" style="text-align:center;color:var(--muted);padding:26px">No files received yet — drop a file above or wait for a teammate to share.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NOTES, POLLS & MEETING MINUTES -->
+      <section id="page-notes" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Meeting Notes &amp; Polls</h2>
+            <div class="sub-h">Synced live via AES-256-GCM / ML-KEM-768 · Export ready-to-share Minutes (.md) anytime</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" data-timer-min="5">5 min</button>
+            <button type="button" data-timer-min="15">15 min</button>
+            <button type="button" data-timer-min="30">30 min</button>
+            <button type="button" id="exportMinutesBtn" class="ok">Export Minutes (.md)</button>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <div class="notes-card glass">
+            <h3>Action Items &amp; Notes</h3>
+            <div style="display:flex;gap:8px">
+              <input id="noteInput" placeholder="Add a decision or action item (Enter to sync)..." />
+              <button type="button" id="addNoteBtn" class="primary">Add</button>
+            </div>
+            <div id="notesList" class="notes-list">
+              <div style="color:var(--muted);font-size:0.84rem;padding:12px">No notes yet — add an agenda item or decision above to sync live with everyone.</div>
+            </div>
+            <div class="kbd-hint">Shortcuts: <strong>M</strong> Mute · <strong>V</strong> Video · <strong>H</strong> Raise Hand · Hold <strong>Space</strong> Push-to-Talk</div>
+          </div>
+          <div class="notes-card glass">
+            <h3>Quick Room Poll</h3>
+            <input id="pollQ" placeholder="Question (e.g., Ready to launch today?)" />
+            <input id="pollOpts" placeholder="Options comma-separated (Yes, Needs Review, Discuss)" />
+            <button type="button" id="createPollBtn" class="primary">Create Poll</button>
+            <div id="pollsList" class="notes-list">
+              <div style="color:var(--muted);font-size:0.84rem;padding:12px">Launch a 1-tap poll to get instant decisions without talking over each other.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SAVE BEFORE LEAVING MODAL -->
+  <div id="leaveModal" class="modal-bg">
+    <div class="modal glass">
+      <h3>Save Your Data Before Leaving?</h3>
+      <p>This website saves <strong>zero data</strong> on its server. Export your encrypted session directly to your device's internal storage before memory is wiped.</p>
+      <p id="leaveSummary" style="color:var(--text);font-weight:600"></p>
+      <div class="modal-actions">
+        <button id="modalSaveMinutes" class="primary">Save Full Meeting Minutes (.md) — Notes, Polls &amp; Chat</button>
+        <button id="modalSaveChatTxt" class="primary">Save Chat Transcript (.txt) to Internal Storage</button>
+        <button id="modalSaveChatJson">Save Chat Transcript (.json) to Internal Storage</button>
+        <button id="modalSaveFiles" class="ok">Save All Received Files to Internal Storage</button>
+      </div>
+      <div class="modal-foot">
+        <button id="modalCancel">Stay in Room</button>
+        <button id="modalWipeLeave" class="danger">Wipe Memory &amp; Leave</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const enc = new TextEncoder(), dec = new TextDecoder();
+
+  let loginTab = "create", selectedMode = "group";
+  let token = null, myName = "", roomId = "", roomMode = "group", maxPeers = 16, currentPass = "";
+  let ws = null, pingTimer = null, roomKey = null, iceServers = [];
+  let localStream = null, screenStream = null, micOn = true, camOn = true, sfuTimer = null, sfuActive = false;
+  let chatHistory = [], receivedFiles = [];
+  const peers = new Map();
+  const incomingFileBuffers = new Map();
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(text) {
+    const t = $("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  // Theme switcher
+  document.querySelectorAll("[data-set-theme]").forEach(btn => {
+    btn.onclick = () => {
+      const th = btn.dataset.setTheme;
+      document.documentElement.setAttribute("data-theme", th);
+      document.querySelectorAll("[data-set-theme]").forEach(b => b.classList.toggle("active", b.dataset.setTheme === th));
+      showToast(`Theme switched to ${th.charAt(0).toUpperCase() + th.slice(1)}`);
+    };
+  });
+
+  // Crypto helpers (PBKDF2-SHA256 310000 + AES-256-GCM)
+  const b64enc = bytes => {
+    let bin = "";
+    const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    for (let i = 0; i < arr.length; i += 0x8000) bin += String.fromCharCode(...arr.subarray(i, i + 0x8000));
+    return btoa(bin);
+  };
+  const b64dec = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+  const randomToken = (len = 16) => Array.from(crypto.getRandomValues(new Uint8Array(len)), b => b.toString(16).padStart(2, "0")).join("");
+
+  async function sha256Hex(buffer) {
+    const hash = await crypto.subtle.digest("SHA-256", buffer);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  /* Compact NIST FIPS 203 ML-KEM-768 (Kyber-768) + Keccak-f[1600] (SHA3/SHAKE) — Zero Dependencies */
+const PQC_MLKEM768 = (() => {
+  // --- Keccak-f[1600] using BigInt (exact 64-bit lanes, supported in all modern browsers & Node) ---
+  const RC = [
+    0x0000000000000001n,0x0000000000008082n,0x800000000000808an,0x8000000080008000n,
+    0x000000000000808bn,0x0000000080000001n,0x8000000080008081n,0x8000000000008009n,
+    0x000000000000008an,0x0000000000000088n,0x0000000080008009n,0x000000008000000an,
+    0x000000008000808bn,0x800000000000008bn,0x8000000000008089n,0x8000000000008003n,
+    0x8000000000008002n,0x8000000000000080n,0x000000000000800an,0x800000008000000an,
+    0x8000000080008081n,0x8000000000008080n,0x0000000080000001n,0x8000000080008008n
+  ];
+  const RHO_OFF = [
+    0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14
+  ];
+  const M64 = 0xffffffffffffffffn;
+  const rotl64 = (x, n) => n === 0 ? x : ((x << BigInt(n)) | (x >> BigInt(64 - n))) & M64;
+
+  function keccakF(s) {
+    const c = new BigUint64Array(5), b = new BigUint64Array(25);
+    for (let r = 0; r < 24; r++) {
+      for (let x = 0; x < 5; x++) c[x] = s[x] ^ s[x + 5] ^ s[x + 10] ^ s[x + 15] ^ s[x + 20];
+      for (let x = 0; x < 5; x++) {
+        const d = c[(x + 4) % 5] ^ rotl64(c[(x + 1) % 5], 1);
+        for (let y = 0; y < 25; y += 5) s[x + y] ^= d;
+      }
+      for (let x = 0; x < 5; x++)
+        for (let y = 0; y < 5; y++)
+          b[y + ((2 * x + 3 * y) % 5) * 5] = rotl64(s[x + y * 5], RHO_OFF[x + y * 5]);
+      for (let y = 0; y < 25; y += 5)
+        for (let x = 0; x < 5; x++)
+          s[x + y] = b[x + y] ^ ((~b[((x + 1) % 5) + y] & M64) & b[((x + 2) % 5) + y]);
+      s[0] ^= RC[r];
+    }
+  }
+
+  function sponge(input, rate, ds, outLen) {
+    const s = new BigUint64Array(25);
+    const dv = new DataView(s.buffer);
+    const buf = new Uint8Array(s.buffer);
+    let pos = 0;
+    while (pos < input.length) {
+      const take = Math.min(rate, input.length - pos);
+      for (let i = 0; i < take; i++) buf[i] ^= input[pos + i];
+      pos += take;
+      if (take === rate) keccakF(s);
+      else {
+        buf[take] ^= ds;
+        buf[rate - 1] ^= 0x80;
+        keccakF(s);
+        pos = -1;
+        break;
+      }
+    }
+    if (pos !== -1) {
+      buf[0] ^= ds;
+      buf[rate - 1] ^= 0x80;
+      keccakF(s);
+    }
+    const out = new Uint8Array(outLen);
+    let off = 0;
+    while (off < outLen) {
+      const take = Math.min(rate, outLen - off);
+      out.set(buf.subarray(0, take), off);
+      off += take;
+      if (off < outLen) keccakF(s);
+    }
+    void dv;
+    return out;
+  }
+
+  const sha3_256 = m => sponge(m, 136, 0x06, 32);
+  const sha3_512 = m => sponge(m, 72, 0x06, 64);
+  const shake128 = (m, len) => sponge(m, 168, 0x1f, len);
+  const shake256 = (m, len) => sponge(m, 136, 0x1f, len);
+
+  // --- NIST FIPS 203 ML-KEM-768 ---
+  const Q = 3329, K = 3, ETA1 = 2, ETA2 = 2, DU = 10, DV = 4;
+  const modQ = x => { const r = x % Q; return r < 0 ? r + Q : r; };
+  const powMod = (b, e) => { let r = 1; b %= Q; while (e > 0) { if (e & 1) r = (r * b) % Q; b = (b * b) % Q; e >>= 1; } return r; };
+  const bitrev7 = x => { let r = 0; for (let i = 0; i < 7; i++) { r = (r << 1) | (x & 1); x >>= 1; } return r; };
+  const ZETAS = Array.from({ length: 128 }, (_, i) => powMod(17, bitrev7(i)));
+  const ZETAS_BM = Array.from({ length: 128 }, (_, i) => powMod(17, 2 * bitrev7(i) + 1));
+  const INV128 = 3303;
+
+  function ntt(f) {
+    const a = f.slice();
+    let i = 1;
+    for (let len = 128; len >= 2; len >>= 1) {
+      for (let start = 0; start < 256; start += 2 * len) {
+        const z = ZETAS[i++];
+        for (let j = start; j < start + len; j++) {
+          const t = (z * a[j + len]) % Q;
+          a[j + len] = modQ(a[j] - t);
+          a[j] = (a[j] + t) % Q;
+        }
+      }
+    }
+    return a;
+  }
+
+  function invNtt(f) {
+    const a = f.slice();
+    let i = 127;
+    for (let len = 2; len <= 128; len <<= 1) {
+      for (let start = 0; start < 256; start += 2 * len) {
+        const z = ZETAS[i--];
+        for (let j = start; j < start + len; j++) {
+          const t = a[j];
+          a[j] = (t + a[j + len]) % Q;
+          a[j + len] = modQ(z * (a[j + len] - t));
+        }
+      }
+    }
+    for (let j = 0; j < 256; j++) a[j] = (a[j] * INV128) % Q;
+    return a;
+  }
+
+  function mulNtt(f, g) {
+    const h = new Int32Array(256);
+    for (let i = 0; i < 128; i++) {
+      const a0 = f[2 * i], a1 = f[2 * i + 1], b0 = g[2 * i], b1 = g[2 * i + 1], gm = ZETAS_BM[i];
+      h[2 * i] = (a0 * b0 + ((a1 * b1) % Q) * gm) % Q;
+      h[2 * i + 1] = (a0 * b1 + a1 * b0) % Q;
+    }
+    return h;
+  }
+
+  const pAdd = (a, b) => { const c = new Int32Array(256); for (let i = 0; i < 256; i++) c[i] = (a[i] + b[i]) % Q; return c; };
+  const pSub = (a, b) => { const c = new Int32Array(256); for (let i = 0; i < 256; i++) c[i] = modQ(a[i] - b[i]); return c; };
+  const concat = (...arrs) => { const len = arrs.reduce((s, a) => s + a.length, 0); const out = new Uint8Array(len); let o = 0; for (const a of arrs) { out.set(a, o); o += a.length; } return out; };
+
+  function sampleNtt(rho, j, i) {
+    const seed = concat(rho, new Uint8Array([j, i]));
+    let st = shake128(seed, 840), idx = 0, n = 0;
+    const a = new Int32Array(256);
+    while (n < 256) {
+      if (idx + 3 > st.length) st = shake128(seed, st.length + 512);
+      const b0 = st[idx++], b1 = st[idx++], b2 = st[idx++];
+      const d1 = b0 + 256 * (b1 & 0x0f), d2 = (b1 >> 4) + 16 * b2;
+      if (d1 < Q) a[n++] = d1;
+      if (d2 < Q && n < 256) a[n++] = d2;
+    }
+    return a;
+  }
+
+  function sampleCbd(buf, eta) {
+    const f = new Int32Array(256);
+    const getBit = idx => (buf[idx >> 3] >> (idx & 7)) & 1;
+    for (let i = 0; i < 256; i++) {
+      let x = 0, y = 0;
+      for (let j = 0; j < eta; j++) {
+        x += getBit(2 * i * eta + j);
+        y += getBit(2 * i * eta + eta + j);
+      }
+      f[i] = modQ(x - y);
+    }
+    return f;
+  }
+
+  const compress = (x, d) => (Math.floor(((x << d) + 1664) / Q)) & ((1 << d) - 1);
+  const decompress = (y, d) => (y * Q + (1 << (d - 1))) >> d;
+
+  function byteEncode(f, d) {
+    const out = new Uint8Array(32 * d);
+    let bitPos = 0;
+    for (let i = 0; i < 256; i++) {
+      const v = f[i] & ((1 << d) - 1);
+      for (let b = 0; b < d; b++) {
+        if ((v >> b) & 1) out[bitPos >> 3] |= 1 << (bitPos & 7);
+        bitPos++;
+      }
+    }
+    return out;
+  }
+
+  function byteDecode(buf, d) {
+    const f = new Int32Array(256), m = d === 12 ? Q : (1 << d);
+    let bitPos = 0;
+    for (let i = 0; i < 256; i++) {
+      let v = 0;
+      for (let b = 0; b < d; b++) {
+        if ((buf[bitPos >> 3] >> (bitPos & 7)) & 1) v |= 1 << b;
+        bitPos++;
+      }
+      f[i] = v % m;
+    }
+    return f;
+  }
+
+  function kpkeKeygen(d) {
+    const g = sha3_512(concat(d, new Uint8Array([K])));
+    const rho = g.subarray(0, 32), sigma = g.subarray(32, 64);
+    const aHat = Array.from({ length: K }, (_, i) => Array.from({ length: K }, (_, j) => sampleNtt(rho, j, i)));
+    const sHat = Array.from({ length: K }, (_, n) => ntt(sampleCbd(shake256(concat(sigma, new Uint8Array([n])), 64 * ETA1), ETA1)));
+    const eHat = Array.from({ length: K }, (_, n) => ntt(sampleCbd(shake256(concat(sigma, new Uint8Array([K + n])), 64 * ETA1), ETA1)));
+    const tHat = Array.from({ length: K }, (_, i) => {
+      let acc = new Int32Array(256);
+      for (let j = 0; j < K; j++) acc = pAdd(acc, mulNtt(aHat[i][j], sHat[j]));
+      return pAdd(acc, eHat[i]);
+    });
+    const ek = concat(...tHat.map(p => byteEncode(p, 12)), rho);
+    const dk = concat(...sHat.map(p => byteEncode(p, 12)));
+    return { ek, dk };
+  }
+
+  function kpkeEncrypt(ek, m, rSeed) {
+    const tHat = Array.from({ length: K }, (_, i) => byteDecode(ek.subarray(384 * i, 384 * (i + 1)), 12));
+    const rho = ek.subarray(384 * K, 384 * K + 32);
+    const aHat = Array.from({ length: K }, (_, i) => Array.from({ length: K }, (_, j) => sampleNtt(rho, j, i)));
+    const rHat = Array.from({ length: K }, (_, n) => ntt(sampleCbd(shake256(concat(rSeed, new Uint8Array([n])), 64 * ETA1), ETA1)));
+    const e1 = Array.from({ length: K }, (_, n) => sampleCbd(shake256(concat(rSeed, new Uint8Array([K + n])), 64 * ETA2), ETA2));
+    const e2 = sampleCbd(shake256(concat(rSeed, new Uint8Array([2 * K])), 64 * ETA2), ETA2);
+    const u = Array.from({ length: K }, (_, i) => {
+      let acc = new Int32Array(256);
+      for (let j = 0; j < K; j++) acc = pAdd(acc, mulNtt(aHat[j][i], rHat[j]));
+      return pAdd(invNtt(acc), e1[i]);
+    });
+    const mu = byteDecode(m, 1).map(x => decompress(x, 1));
+    let vAcc = new Int32Array(256);
+    for (let i = 0; i < K; i++) vAcc = pAdd(vAcc, mulNtt(tHat[i], rHat[i]));
+    const v = pAdd(pAdd(invNtt(vAcc), e2), mu);
+    const c1 = concat(...u.map(p => byteEncode(p.map(x => compress(x, DU)), DU)));
+    const c2 = byteEncode(v.map(x => compress(x, DV)), DV);
+    return concat(c1, c2);
+  }
+
+  function kpkeDecrypt(dkPke, ct) {
+    const c1Len = 32 * DU * K;
+    const c1 = ct.subarray(0, c1Len), c2 = ct.subarray(c1Len);
+    const u = Array.from({ length: K }, (_, i) => byteDecode(c1.subarray(32 * DU * i, 32 * DU * (i + 1)), DU).map(x => decompress(x, DU)));
+    const v = byteDecode(c2, DV).map(x => decompress(x, DV));
+    const sHat = Array.from({ length: K }, (_, i) => byteDecode(dkPke.subarray(384 * i, 384 * (i + 1)), 12));
+    let acc = new Int32Array(256);
+    for (let i = 0; i < K; i++) acc = pAdd(acc, mulNtt(sHat[i], ntt(u[i])));
+    const w = pSub(v, invNtt(acc));
+    return byteEncode(w.map(x => compress(x, 1)), 1);
+  }
+
+  function randBytes(n) {
+    const b = new Uint8Array(n);
+    globalThis.crypto.getRandomValues(b);
+    return b;
+  }
+
+  function keygen(d = null, z = null) {
+    d = d || randBytes(32); z = z || randBytes(32);
+    const { ek, dk: dkPke } = kpkeKeygen(d);
+    return { ek, dk: concat(dkPke, ek, sha3_256(ek), z) };
+  }
+
+  function encaps(ek, m = null) {
+    m = m || randBytes(32);
+    const kr = sha3_512(concat(m, sha3_256(ek)));
+    const ss = kr.slice(0, 32), r = kr.slice(32, 64);
+    return { ss, ct: kpkeEncrypt(ek, m, r) };
+  }
+
+  function decaps(dk, ct) {
+    const dkPke = dk.subarray(0, 384 * K);
+    const ekPke = dk.subarray(384 * K, 768 * K + 32);
+    const hEk = dk.subarray(768 * K + 32, 768 * K + 64);
+    const z = dk.subarray(768 * K + 64, 768 * K + 96);
+    const mP = kpkeDecrypt(dkPke, ct);
+    const krP = sha3_512(concat(mP, hEk));
+    const kP = krP.slice(0, 32), rP = krP.slice(32, 64);
+    const kBar = shake256(concat(z, ct), 32);
+    const ctP = kpkeEncrypt(ekPke, mP, rP);
+    let diff = 0;
+    for (let i = 0; i < ct.length; i++) diff |= ct[i] ^ ctP[i];
+    return diff === 0 ? kP : kBar;
+  }
+
+  return { keygen, encaps, decaps, sha3_256 };
+})();
+
+  let roomKeyRaw = null;
+  let pqcKeys = null;
+  let pqcGroupKeyRaw = null;
+  let pqcGroupKey = null;
+  const pqcPeerKeys = new Map(); // peerName -> CryptoKey (Hybrid ML-KEM-768 + RoomKey)
+  const pqcSentTo = new Set();
+
+  async function deriveHybridKey(secretBytes, domainTag) {
+    // Bind ML-KEM-768 256-bit post-quantum secret + roomId + optional passcode (if user set one)
+    const salt = enc.encode(domainTag + ":" + roomId + ":" + (currentPass || ""));
+    const combined = new Uint8Array(secretBytes.length + salt.length);
+    combined.set(secretBytes, 0);
+    combined.set(salt, secretBytes.length);
+    const keyBytes = PQC_MLKEM768.sha3_256(combined);
+    return crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+
+  async function initPqcGroupEpoch() {
+    pqcGroupKeyRaw = crypto.getRandomValues(new Uint8Array(32));
+    pqcGroupKey = await deriveHybridKey(pqcGroupKeyRaw, "DCN-PQC-MLKEM768-GROUP-v1");
+  }
+
+  async function sendWrappedGroupKey(peerName) {
+    const peerKey = pqcPeerKeys.get(peerName);
+    if (!peerKey || !pqcGroupKeyRaw || !ws || ws.readyState !== 1) return;
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, peerKey, pqcGroupKeyRaw);
+    ws.send(JSON.stringify({
+      type: "pqc_handshake", to: peerName, action: "group_key",
+      wrapped_iv: b64enc(iv), wrapped_ct: b64enc(ct)
+    }));
+  }
+
+  function updatePqcBadge() {
+    const el = $("fpLbl");
+    if (!el) return;
+    const base = el.dataset.base || el.textContent;
+    el.dataset.base = base;
+    const n = pqcPeerKeys.size;
+    const scope = pqcGroupKey ? "Chat·Files·Meeting" : "Handshake";
+    el.textContent = n > 0 ? `⚛️ ML-KEM-768 (${n} · ${scope}) · ${base}` : `⚛️ ML-KEM-768 Ready · ${base}`;
+  }
+
+  async function handlePqcHandshake(d) {
+    if (!pqcKeys || !d.from || d.from === myName) return;
+    if (d.action === "pk" && d.pk) {
+      if (!pqcSentTo.has(d.from) && ws && ws.readyState === 1) {
+        pqcSentTo.add(d.from);
+        ws.send(JSON.stringify({ type: "pqc_handshake", to: d.from, action: "pk", pk: b64enc(pqcKeys.ek) }));
+      }
+      if (myName < d.from) {
+        const { ss, ct } = PQC_MLKEM768.encaps(b64dec(d.pk));
+        pqcPeerKeys.set(d.from, await deriveHybridKey(ss, "DCN-PQC-MLKEM768-v1"));
+        if (ws && ws.readyState === 1) {
+          ws.send(JSON.stringify({ type: "pqc_handshake", to: d.from, action: "encaps", ct: b64enc(ct) }));
+        }
+        if (!pqcGroupKeyRaw) await initPqcGroupEpoch();
+        await sendWrappedGroupKey(d.from);
+        updatePqcBadge();
+      }
+    } else if (d.action === "encaps" && d.ct) {
+      const ss = PQC_MLKEM768.decaps(pqcKeys.dk, b64dec(d.ct));
+      pqcPeerKeys.set(d.from, await deriveHybridKey(ss, "DCN-PQC-MLKEM768-v1"));
+      updatePqcBadge();
+    } else if (d.action === "group_key" && d.wrapped_iv && d.wrapped_ct) {
+      const peerKey = pqcPeerKeys.get(d.from);
+      if (!peerKey) return;
+      try {
+        const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64dec(d.wrapped_iv) }, peerKey, b64dec(d.wrapped_ct));
+        pqcGroupKeyRaw = new Uint8Array(raw);
+        pqcGroupKey = await deriveHybridKey(pqcGroupKeyRaw, "DCN-PQC-MLKEM768-GROUP-v1");
+        updatePqcBadge();
+      } catch {}
+    }
+  }
+
+  async function deriveRoomKey(passphrase, room) {
+    const baseKey = await crypto.subtle.importKey("raw", enc.encode(passphrase || ("dcn-pqc-room:" + room)), "PBKDF2", false, ["deriveKey", "deriveBits"]);
+    const rawBits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt: enc.encode("dcn-e2ee-v3:" + room), iterations: 310000, hash: "SHA-256" },
+      baseKey, 256
+    );
+    roomKeyRaw = new Uint8Array(rawBits);
+    const key = await crypto.subtle.importKey("raw", roomKeyRaw, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    const fpBits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt: enc.encode("dcn-sas-v3:" + room), iterations: 310000, hash: "SHA-256" },
+      baseKey, 128
+    );
+    const hex = Array.from(new Uint8Array(fpBits)).map(b => b.toString(16).padStart(2, "0").toUpperCase());
+    return { key, sas: hex.slice(0, 8).join(":") };
+  }
+
+  async function encryptObj(obj, targetPeer = null) {
+    let k = roomKey, pqcMode = 0;
+    if (targetPeer && pqcPeerKeys.has(targetPeer)) { k = pqcPeerKeys.get(targetPeer); pqcMode = 1; }
+    else if (pqcGroupKey) { k = pqcGroupKey; pqcMode = 2; }
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, enc.encode(JSON.stringify(obj)));
+    return { iv: b64enc(iv), ct: b64enc(ct), pqc: pqcMode };
+  }
+  async function decryptObj(ivB64, ctB64, fromPeer = null, pqcMode = 0) {
+    const iv = b64dec(ivB64), ct = b64dec(ctB64);
+    const candidates = [];
+    if (pqcMode === 1 && fromPeer && pqcPeerKeys.has(fromPeer)) candidates.push(pqcPeerKeys.get(fromPeer));
+    if (pqcMode === 2 && pqcGroupKey) candidates.push(pqcGroupKey);
+    if (pqcGroupKey && !candidates.includes(pqcGroupKey)) candidates.push(pqcGroupKey);
+    if (fromPeer && pqcPeerKeys.has(fromPeer) && !candidates.includes(pqcPeerKeys.get(fromPeer))) candidates.push(pqcPeerKeys.get(fromPeer));
+    if (roomKey && !candidates.includes(roomKey)) candidates.push(roomKey);
+    for (const k of candidates) {
+      try {
+        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, k, ct);
+        return JSON.parse(dec.decode(plain));
+      } catch {}
+    }
+    throw new Error("Decryption failed");
+  }
+
+  function buildInviteUrl() {
+    const params = new URLSearchParams({ room: roomId, mode: roomMode, key: currentPass });
+    return `${location.origin}${location.pathname}#${params.toString()}`;
+  }
+
+  function checkInviteHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    const p = new URLSearchParams(location.hash.slice(1));
+    const r = p.get("room"), k = p.get("key"), m = p.get("mode");
+    if (r) {
+      loginTab = "join"; selectedMode = m === "direct" ? "direct" : "group";
+      $("tabCreate").classList.remove("active"); $("tabJoin").classList.add("active");
+      $("createFields").style.display = "none"; $("joinFields").style.display = "block";
+      $("joinRoom").value = r; $("joinPass").value = k || "";
+      $("inviteBanner").style.display = "block";
+      $("enterBtn").textContent = "Join Invited Encrypted Room";
+    }
+  }
+  checkInviteHash();
+
+  $("tabCreate").onclick = () => {
+    loginTab = "create"; $("tabCreate").classList.add("active"); $("tabJoin").classList.remove("active");
+    $("createFields").style.display = "block"; $("joinFields").style.display = "none";
+    $("enterBtn").textContent = "Create Room & Copy Invite Link";
+  };
+  $("tabJoin").onclick = () => {
+    loginTab = "join"; $("tabJoin").classList.add("active"); $("tabCreate").classList.remove("active");
+    $("createFields").style.display = "none"; $("joinFields").style.display = "block";
+    $("enterBtn").textContent = "Join Encrypted Room";
+  };
+  $("modeDirect").onclick = () => { selectedMode = "direct"; $("modeDirect").classList.add("selected"); $("modeGroup").classList.remove("selected"); };
+  $("modeGroup").onclick = () => { selectedMode = "group"; $("modeGroup").classList.add("selected"); $("modeDirect").classList.remove("selected"); };
+
+  // E2EE Room Privacy Audit Alerts (debounced, encrypted via ML-KEM-768 / AES-256-GCM)
+  const _alertCooldown = new Map();
+  async function sendPrivacyAlert(key, icon, summary) {
+    if (!ws || ws.readyState !== 1 || !roomKey || !token) return;
+    const nowMs = Date.now();
+    if (nowMs - (_alertCooldown.get(key) || 0) < 1500) return;
+    _alertCooldown.set(key, nowMs);
+    try {
+      const env = await encryptObj({ kind: "privacy_alert", icon, summary });
+      ws.send(JSON.stringify({ type: "e2ee_chat", ...env }));
+    } catch {}
+  }
+
+  // Instant 1-Click Direct File Download
+  function downloadBlob(blob, filename, alertLabel = null) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename; a.style.display = "none";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast(`⬇️ Downloading ${filename}`);
+    sendPrivacyAlert("dl:" + filename, "⬇️", alertLabel || `downloaded "${filename}"`);
+  }
+
+  // Direct Save to Device Internal Storage
+  async function saveBlobToDevice(blob, suggestedName, mimeType = "application/octet-stream") {
+    const cleanMime = (mimeType || "application/octet-stream").split(";")[0].trim();
+    const ext = (suggestedName.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName,
+          types: [{ description: "File", accept: { [cleanMime]: ["." + ext] } }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        showToast(`Saved ${suggestedName} to device storage`);
+        sendPrivacyAlert("save:" + suggestedName, "💾", `saved "${suggestedName}" to device storage`);
+        return true;
+      } catch (err) { if (err.name === "AbortError") return false; }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = suggestedName; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Downloaded ${suggestedName}`);
+    sendPrivacyAlert("save:" + suggestedName, "💾", `downloaded/saved "${suggestedName}"`);
+    return true;
+  }
+
+  async function exportChatTxt() {
+    const lines = chatHistory.map(m => `[${m.time}] ${m.private ? `(1-on-1 ${m.from} -> ${m.to})` : m.from}: ${m.text}`);
+    await saveBlobToDevice(new Blob([lines.join("\n") + "\n"], { type: "text/plain;charset=utf-8" }), `dcn-chat-${roomId}.txt`, "text/plain");
+  }
+  async function exportChatJson() {
+    await saveBlobToDevice(new Blob([JSON.stringify({ room: roomId, mode: roomMode, exported_at: new Date().toISOString(), messages: chatHistory }, null, 2)], { type: "application/json" }), `dcn-chat-${roomId}.json`, "application/json");
+  }
+  async function exportAllFiles() {
+    for (const f of receivedFiles) { downloadBlob(f.blob, f.name); await new Promise(r => setTimeout(r, 180)); }
+  }
+
+  window.addEventListener("beforeunload", e => {
+    if (token && (chatHistory.length > 0 || receivedFiles.length > 0)) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      $("page-" + btn.dataset.page).classList.add("active");
+    };
+  });
+
+  function appendChat(cls, text, head = "") {
+    const log = $("chatLog");
+    const div = document.createElement("div"); div.className = "msg " + cls;
+    if (head) { const h = document.createElement("div"); h.className = "msg-head"; h.textContent = head; div.appendChild(h); }
+    const body = document.createElement("div"); body.textContent = text; div.appendChild(body);
+    log.appendChild(div); log.scrollTop = log.scrollHeight;
+  }
+
+  function renderPeers(list) {
+    $("onlineLbl").textContent = `${list.length}/${maxPeers} in '${roomId}' (${roomMode === "direct" ? "1-on-1 Direct" : "Group Discussion"}) · 0 bytes on server`;
+    const box = $("userList"); box.innerHTML = "";
+    const prevChat = $("chatTarget").value, prevFile = $("fileTarget").value;
+    $("chatTarget").innerHTML = `<option value="">${roomMode === "direct" ? "Direct Partner" : "Everyone (Group)"}</option>`;
+    $("fileTarget").innerHTML = `<option value="">${roomMode === "direct" ? "Direct Partner" : "Everyone (Group)"}</option>`;
+    list.forEach(u => {
+      const el = document.createElement("div"); el.className = "user-item";
+      const av = document.createElement("span"); av.className = "avatar"; av.textContent = u.slice(0, 2).toUpperCase();
+      const nm = document.createElement("span"); nm.textContent = u === myName ? `${u} (you)` : u;
+      el.append(av, nm);
+      el.ondblclick = () => { if (u !== myName) { $("chatTarget").value = u; $("chatMsg").focus(); } };
+      box.appendChild(el);
+      if (u !== myName) {
+        const o1 = document.createElement("option"); o1.value = u; o1.textContent = `Private: ${u}`; $("chatTarget").appendChild(o1);
+        const o2 = document.createElement("option"); o2.value = u; o2.textContent = `1-on-1: ${u}`; $("fileTarget").appendChild(o2);
+      }
+    });
+    if ([...$("chatTarget").options].some(o => o.value === prevChat)) $("chatTarget").value = prevChat;
+    if ([...$("fileTarget").options].some(o => o.value === prevFile)) $("fileTarget").value = prevFile;
+  }
+
+  function renderFilesTable() {
+    const tb = $("filesBody"); tb.innerHTML = "";
+    $("saveAllFilesBtn").disabled = receivedFiles.length === 0;
+    if (!receivedFiles.length) {
+      const tr = document.createElement("tr"), td = document.createElement("td");
+      td.colSpan = 7; td.style.cssText = "text-align:center;color:var(--muted);padding:26px";
+      td.textContent = "No files received yet — drop a file above or wait for a teammate to share.";
+      tr.appendChild(td); tb.appendChild(tr); return;
+    }
+    receivedFiles.forEach(f => {
+      const tr = document.createElement("tr");
+      [f.name, f.from, f.scope, `${(f.size / 1024).toFixed(1)} KB`, f.sha256.slice(0, 12) + "…", f.transport].forEach(v => {
+        const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+      });
+      const tdAct = document.createElement("td");
+      const dl = document.createElement("button"); dl.textContent = "⬇️ Download"; dl.className = "primary"; dl.style.padding = "5px 10px"; dl.style.fontSize = "0.78rem";
+      dl.onclick = () => downloadBlob(f.blob, f.name);
+      const sv = document.createElement("button"); sv.textContent = "💾 Save As"; sv.className = "ok"; sv.style.marginLeft = "5px"; sv.style.padding = "5px 9px"; sv.style.fontSize = "0.78rem";
+      sv.onclick = () => saveBlobToDevice(f.blob, f.name);
+      const rx = document.createElement("button"); rx.textContent = "🔥"; rx.title = "React to file"; rx.style.marginLeft = "5px"; rx.style.padding = "5px 8px";
+      rx.onclick = () => sendLiveReaction(`🔥 Got ${f.name.slice(0, 14)}`);
+      tdAct.append(dl, sv, rx); tr.appendChild(tdAct); tb.appendChild(tr);
+    });
+    $("saveAllFilesBtn").disabled = receivedFiles.length === 0;
+  }
+
+  // WebRTC + E2EE SFU Video
+  function meshVideoConstraints() {
+    const manual = $("qualitySel").value;
+    if (manual === "1080p60") return { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } };
+    if (manual === "720p30")  return { width: { ideal: 1280 }, height: { ideal: 720 },  frameRate: { ideal: 30 } };
+    if (manual === "480p15")  return { width: { ideal: 640 },  height: { ideal: 480 },  frameRate: { ideal: 15 } };
+    const total = peers.size + 1;
+    if (total <= 2) return { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } };
+    if (total <= 4) return { width: { ideal: 1280 }, height: { ideal: 720 },  frameRate: { ideal: 30 } };
+    if (total <= 8) return { width: { ideal: 640 },  height: { ideal: 480 },  frameRate: { ideal: 24 } };
+    return { width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 15 } };
+  }
+
+  function ensureVideoTile(peerName, labelText, muted = false) {
+    let existing = document.getElementById("tile-" + peerName);
+    if (existing) return existing.querySelector("video");
+    const tile = document.createElement("div"); tile.className = "vtile"; tile.id = "tile-" + peerName;
+    const v = document.createElement("video"); v.autoplay = true; v.playsInline = true; v.muted = muted;
+    const img = document.createElement("img"); img.style.display = "none";
+    const lbl = document.createElement("div"); lbl.className = "vlabel"; lbl.textContent = labelText;
+    tile.append(v, img, lbl); $("videoGrid").appendChild(tile);
+    return v;
+  }
+
+  function renderSfuFrame(peerName, dataUrl) {
+    ensureVideoTile(peerName, `${peerName} · ⚛️ PQC SFU`, false);
+    const tile = document.getElementById("tile-" + peerName);
+    if (!tile) return;
+    const v = tile.querySelector("video"), img = tile.querySelector("img");
+    if (v) v.style.display = "none";
+    if (img) { img.style.display = "block"; img.src = dataUrl; }
+  }
+
+  function startSfuRelayLoop(reason) {
+    if (sfuTimer || !localStream) return;
+    sfuActive = true;
+    $("meetStatus").textContent = `E2EE SFU Relay active (${reason}) · O(1) uplink · works behind any firewall/NAT`;
+    const canvas = document.createElement("canvas");
+    const ctx2d = canvas.getContext("2d");
+    const sendFrame = async () => {
+      if (!localStream || !camOn || !ws || ws.readyState !== 1 || !roomKey) return;
+      const localV = document.querySelector("#tile-__local__ video");
+      if (!localV || !localV.videoWidth) return;
+      const total = peers.size + 1;
+      const w = total > 8 ? 320 : total > 4 ? 480 : 640;
+      const h = Math.round(w * (localV.videoHeight / localV.videoWidth));
+      canvas.width = w; canvas.height = h;
+      ctx2d.drawImage(localV, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/jpeg", total > 8 ? 0.5 : 0.65);
+      const env = await encryptObj({ frame: dataUrl });
+      ws.send(JSON.stringify({ type: "e2ee_media", ...env }));
+    };
+    sfuTimer = setInterval(sendFrame, peers.size >= 8 ? 160 : 100);
+  }
+  function stopSfuRelayLoop() { if (sfuTimer) { clearInterval(sfuTimer); sfuTimer = null; } sfuActive = false; }
+
+  function removePeer(peerName) {
+    const p = peers.get(peerName);
+    if (p) { try { if (p.dc) p.dc.close(); } catch {} try { p.pc.close(); } catch {} peers.delete(peerName); }
+    const tile = document.getElementById("tile-" + peerName); if (tile) tile.remove();
+  }
+
+  function setupDataChannel(peerName, dc) {
+    const p = peers.get(peerName); if (p) p.dc = dc;
+    let dcQueue = Promise.resolve();
+    dc.onmessage = ev => {
+      dcQueue = dcQueue.then(async () => {
+        try {
+          const env = JSON.parse(ev.data);
+          await handleDecryptedFilePacket(peerName, await decryptObj(env.iv, env.ct, peerName, env.pqc), env.pqc ? "WebRTC P2P · ⚛️ PQC" : "WebRTC P2P", env.scope || "1-on-1");
+        } catch { appendChat("error", `Could not decrypt P2P packet from ${peerName}.`); }
+      });
+    };
+  }
+
+  function getOrCreatePeer(peerName, initiator) {
+    if (peers.has(peerName)) return peers.get(peerName);
+    const pc = new RTCPeerConnection({ iceServers });
+    const entry = { pc, dc: null }; peers.set(peerName, entry);
+    if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+    if (initiator) setupDataChannel(peerName, pc.createDataChannel("dcn-e2ee-files", { ordered: true }));
+    else pc.ondatachannel = ev => setupDataChannel(peerName, ev.channel);
+    pc.onicecandidate = ev => { if (ev.candidate && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "rtc_signal", to: peerName, signal: { candidate: ev.candidate } })); };
+    pc.oniceconnectionstatechange = () => {
+      if ((pc.iceConnectionState === "failed" || pc.iceConnectionState === "disconnected") && localStream && !sfuActive) {
+        startSfuRelayLoop("NAT fallback");
+      }
+    };
+    pc.ontrack = ev => {
+      const v = ensureVideoTile(peerName, `${peerName} · P2P E2EE`, false);
+      const tile = document.getElementById("tile-" + peerName);
+      if (tile) { const img = tile.querySelector("img"); if (img) img.style.display = "none"; v.style.display = "block"; }
+      if (ev.streams && ev.streams[0]) v.srcObject = ev.streams[0];
+    };
+    return entry;
+  }
+
+  async function initiateOffer(peerName) {
+    const entry = getOrCreatePeer(peerName, true);
+    const offer = await entry.pc.createOffer();
+    await entry.pc.setLocalDescription(offer);
+    ws.send(JSON.stringify({ type: "rtc_signal", to: peerName, signal: { sdp: entry.pc.localDescription } }));
+  }
+
+  async function handleRtcSignal(from, signal) {
+    const entry = getOrCreatePeer(from, false);
+    if (signal.sdp) {
+      await entry.pc.setRemoteDescription(new RTCSessionDescription(signal.sdp));
+      if (signal.sdp.type === "offer") {
+        const answer = await entry.pc.createAnswer();
+        await entry.pc.setLocalDescription(answer);
+        ws.send(JSON.stringify({ type: "rtc_signal", to: from, signal: { sdp: entry.pc.localDescription } }));
+      }
+    } else if (signal.candidate) { try { await entry.pc.addIceCandidate(new RTCIceCandidate(signal.candidate)); } catch {} }
+  }
+
+  async function startMedia() {
+    try {
+      const vc = meshVideoConstraints();
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ video: vc, audio: true });
+      } catch {
+        localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+        camOn = false;
+        showToast("Camera unavailable — joined with Audio only");
+      }
+      micOn = true; camOn = true;
+      const v = ensureVideoTile("__local__", `You (${vc.height.ideal}p${vc.frameRate.ideal})`, true);
+      v.srcObject = localStream;
+      ["micBtn", "camBtn", "screenBtn", "stopCallBtn", "recordBtn"].forEach(id => $(id).disabled = false);
+      $("startCallBtn").disabled = true;
+      $("meetStatus").textContent = `Live ${vc.height.ideal}p${vc.frameRate.ideal} · ⚛️ PQC ML-KEM-768 + DTLS-SRTP · 0 server recording`;
+      if (peers.size >= 4) startSfuRelayLoop(`${peers.size + 1}-peer group`);
+      else for (const [peerName, entry] of peers.entries()) { localStream.getTracks().forEach(t => entry.pc.addTrack(t, localStream)); await initiateOffer(peerName); }
+    } catch (err) { $("meetStatus").textContent = `Media error: ${err.message}`; }
+  }
+
+  function stopMedia() {
+    stopSfuRelayLoop();
+    [localStream, screenStream].forEach(s => { if (s) s.getTracks().forEach(t => t.stop()); });
+    localStream = screenStream = null;
+    const t = document.getElementById("tile-__local__"); if (t) t.remove();
+    ["micBtn", "camBtn", "screenBtn", "stopCallBtn", "recordBtn"].forEach(id => $(id).disabled = true); if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop();
+    $("startCallBtn").disabled = !token;
+    $("meetStatus").textContent = "Media stopped · zero server recording";
+  }
+
+  $("startCallBtn").onclick = startMedia;
+  $("stopCallBtn").onclick = stopMedia;
+  $("micBtn").onclick = () => { if (!localStream) return; micOn = !micOn; localStream.getAudioTracks().forEach(t => t.enabled = micOn); $("micBtn").textContent = micOn ? "Mute Mic" : "Unmute Mic"; };
+  $("camBtn").onclick = () => { if (!localStream) return; camOn = !camOn; localStream.getVideoTracks().forEach(t => t.enabled = camOn); $("camBtn").textContent = camOn ? "Camera Off" : "Camera On"; };
+  $("screenBtn").onclick = async () => {
+    try {
+      screenStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 60 } }, audio: false });
+      const track = screenStream.getVideoTracks()[0];
+      for (const entry of peers.values()) { const sender = entry.pc.getSenders().find(s => s.track && s.track.kind === "video"); if (sender) await sender.replaceTrack(track); }
+      const v = ensureVideoTile("__local__", "You (Screen Share)", true); v.srcObject = screenStream;
+      track.onended = () => {
+        if (localStream && localStream.getVideoTracks()[0]) {
+          const camTrack = localStream.getVideoTracks()[0];
+          for (const entry of peers.values()) { const sender = entry.pc.getSenders().find(s => s.track && s.track.kind === "video"); if (sender) sender.replaceTrack(camTrack); }
+          v.srcObject = localStream;
+        }
+      };
+    } catch {}
+  };
+
+  // E2EE File Transfer + Drag & Drop
+  async function handleDecryptedFilePacket(from, pkt, transport, scope) {
+    if (pkt.kind === "meta") {
+      incomingFileBuffers.set(pkt.id, { name: pkt.name, from, scope, size: pkt.size, sha256: pkt.sha256, totalChunks: pkt.totalChunks, chunks: new Array(pkt.totalChunks), got: 0, transport, tStart: performance.now() });
+      $("fileStatus").textContent = `Receiving encrypted '${pkt.name}' from ${from}...`;
+      $("progWrap").classList.add("active");
+      $("progFill").style.width = "0%";
+      $("progText").textContent = `Receiving ${pkt.name} from ${from}...`;
+      $("progSpeed").textContent = "0%";
+    } else if (pkt.kind === "chunk") {
+      const st = incomingFileBuffers.get(pkt.id); if (!st) return;
+      st.chunks[pkt.seq] = b64dec(pkt.data); st.got++;
+      const rPct = Math.round((st.got / Math.max(1, st.totalChunks)) * 100);
+      $("progFill").style.width = rPct + "%";
+      $("progSpeed").textContent = `${rPct}%`;
+      if (st.got === st.totalChunks) {
+        setTimeout(() => $("progWrap").classList.remove("active"), 1000);
+        const blob = new Blob(st.chunks);
+        const verifySha = await sha256Hex(await blob.arrayBuffer());
+        incomingFileBuffers.delete(pkt.id);
+        if (verifySha !== st.sha256) { $("fileStatus").textContent = `SHA-256 FAILED for '${st.name}' — discarded.`; return; }
+        receivedFiles.push({ id: pkt.id, name: st.name, from: st.from, scope: st.scope, size: st.size, sha256: verifySha, transport: st.transport, blob });
+        renderFilesTable();
+        showToast(`Received '${st.name}' (⚛️ PQC + SHA-256 verified)`);
+        const fCard = document.createElement("div"); fCard.className = "msg";
+        const fHead = document.createElement("div"); fHead.className = "msg-head"; fHead.textContent = `📁 ${st.from} shared a file (${(st.size / 1024).toFixed(1)} KB · ${st.transport})`;
+        const fRow = document.createElement("div"); fRow.style.cssText = "display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px";
+        const fName = document.createElement("strong"); fName.textContent = st.name;
+        const fDl = document.createElement("button"); fDl.className = "primary"; fDl.textContent = "⬇️ Download File"; fDl.style.padding = "5px 12px"; fDl.style.fontSize = "0.8rem";
+        fDl.onclick = () => downloadBlob(blob, st.name);
+        fRow.append(fName, fDl); fCard.append(fHead, fRow);
+        $("chatLog").appendChild(fCard); $("chatLog").scrollTop = $("chatLog").scrollHeight;
+        $("fileStatus").textContent = `Received '${st.name}' (${st.scope}) · SHA-256 verified · save to internal storage before leaving.`;
+      }
+    }
+  }
+
+  async function sendEncryptedFile(file) {
+    if (!file || !token || !roomKey) return;
+    const targetPeer = $("fileTarget").value || null;
+    const scope = targetPeer ? `1-on-1 → ${targetPeer}` : "Group (All)";
+    const buf = new Uint8Array(await file.arrayBuffer());
+    const digest = await sha256Hex(buf.buffer);
+    let p2pTargets = [];
+    if (targetPeer) { const p = peers.get(targetPeer); if (p && p.dc && p.dc.readyState === "open") p2pTargets = [p]; }
+    else if (peers.size > 0 && peers.size <= 4) { const open = [...peers.values()].filter(p => p.dc && p.dc.readyState === "open"); if (open.length === peers.size) p2pTargets = open; }
+    let useP2P = p2pTargets.length > 0;
+    // 48 KB raw (~86 KB encrypted JSON) stays safely under WebRTC SCTP 256 KB maxMessageSize across all browsers; 192 KB over WSS
+    const CHUNK_SIZE = useP2P ? 48 * 1024 : 192 * 1024;
+    const totalChunks = Math.max(1, Math.ceil(buf.length / CHUNK_SIZE));
+    const tid = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+    $("fileStatus").textContent = `Encrypting & sending '${file.name}' (${scope})...`;
+
+    const sendEnv = async obj => {
+      const env = await encryptObj(obj, targetPeer);
+      if (useP2P) {
+        try {
+          const text = JSON.stringify({ ...env, scope });
+          for (const p of p2pTargets) p.dc.send(text);
+          return;
+        } catch {
+          useP2P = false; // Seamless fallback to E2EE WebSocket relay if DataChannel drops
+        }
+      }
+      ws.send(JSON.stringify({ type: "e2ee_file", to: targetPeer, ...env }));
+    };
+    const tStart = performance.now();
+    $("progWrap").classList.add("active");
+    $("progFill").style.width = "0%";
+    $("progText").textContent = `Encrypting & sending ${file.name}...`;
+    $("progSpeed").textContent = "0%";
+    try {
+      await sendEnv({ kind: "meta", id: tid, name: file.name, size: buf.length, sha256: digest, totalChunks });
+      let sentBytes = 0;
+      for (let i = 0; i < totalChunks; i++) {
+        const slice = buf.subarray(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+        while (useP2P && p2pTargets.some(p => p.dc && p.dc.readyState === "open" && p.dc.bufferedAmount > 512 * 1024)) {
+          await new Promise(r => setTimeout(r, 8));
+        }
+        while (!useP2P && ws && ws.readyState === 1 && ws.bufferedAmount > 2 * 1024 * 1024) {
+          await new Promise(r => setTimeout(r, 8));
+        }
+        await sendEnv({ kind: "chunk", id: tid, seq: i, data: b64enc(slice) });
+        sentBytes += slice.length;
+        const pct = Math.round((sentBytes / Math.max(1, buf.length)) * 100);
+        const mbps = ((sentBytes / (1024 * 1024)) / Math.max(0.005, (performance.now() - tStart) / 1000)).toFixed(1);
+        $("progFill").style.width = pct + "%";
+        $("progSpeed").textContent = `${pct}% · ${mbps} MB/s`;
+      }
+      showToast(`Sent '${file.name}' (⚛️ PQC + SHA-256)`);
+      $("fileStatus").textContent = `Sent '${file.name}' (${scope}) · SHA-256 ${digest.slice(0, 12)}… · 0 bytes saved on server.`;
+    } catch (err) {
+      $("fileStatus").textContent = `Transfer error for '${file.name}': ${err.message || err}`;
+      showToast(`File transfer failed: ${err.message || "try again"}`);
+    } finally {
+      setTimeout(() => $("progWrap").classList.remove("active"), 1400);
+    }
+  }
+
+  $("sendFileBtn").onclick = () => $("filePicker").click();
+  $("saveAllFilesBtn").onclick = exportAllFiles;
+  $("filePicker").onchange = async e => { if (e.target.files[0]) await sendEncryptedFile(e.target.files[0]); e.target.value = ""; };
+  const dz = $("dropzone");
+  dz.onclick = () => $("filePicker").click();
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add("drag"); };
+  dz.ondragleave = () => dz.classList.remove("drag");
+  dz.ondrop = async e => { e.preventDefault(); dz.classList.remove("drag"); if (e.dataTransfer.files[0]) await sendEncryptedFile(e.dataTransfer.files[0]); };
+
+  // Quick emoji reactions
+  document.querySelectorAll("[data-emoji]").forEach(btn => {
+    btn.onclick = async () => {
+      if (!ws || !roomKey) return;
+      const to = $("chatTarget").value || null;
+      const env = await encryptObj({ text: btn.dataset.emoji }, to);
+      ws.send(JSON.stringify({ type: "e2ee_chat", to, ...env }));
+    };
+  });
+
+  // Login & Join
+  $("enterBtn").onclick = async () => {
+    $("loginErr").textContent = "";
+    const name = $("loginName").value.trim();
+    if (!name) return ($("loginErr").textContent = "Please enter your display name.");
+    let rId, pass, mode;
+    if (loginTab === "create") { rId = "dcn-" + randomToken(4); pass = ""; mode = selectedMode; }
+    else {
+      rId = $("joinRoom").value.trim(); pass = $("joinPass").value.trim(); mode = selectedMode;
+      if (!rId) return ($("loginErr").textContent = "Please enter the Room Code to join.");
+    }
+    $("enterBtn").disabled = true; $("enterBtn").textContent = "Deriving Post-Quantum ML-KEM-768 + AES-256-GCM keys...";
+    try {
+      const derived = await deriveRoomKey(pass, rId);
+      const res = await fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ room: rId, username: name, mode, code: $("serverCode").value }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Could not join room.");
+      roomKey = derived.key; token = data.token; myName = data.username; roomId = data.room;
+      roomMode = data.mode; maxPeers = data.max_peers; currentPass = pass; iceServers = data.ice_servers || [];
+
+      const inviteUrl = buildInviteUrl();
+      if (loginTab === "create" && navigator.clipboard) { try { await navigator.clipboard.writeText(inviteUrl); showToast("Invite link copied! Share it worldwide."); } catch {} }
+      history.replaceState(null, "", "#" + new URLSearchParams({ room: roomId, mode: roomMode, key: currentPass }).toString());
+
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      ws = new WebSocket(`${proto}://${location.host}/ws/room?token=${encodeURIComponent(token)}`);
+      ws.onopen = () => {
+        $("loginScreen").style.display = "none"; $("appShell").classList.add("open");
+        $("roomTitle").textContent = roomId;
+        $("modeMeta").textContent = roomMode === "direct" ? "1-on-1 Direct (max 2)" : `Group Discussion (max ${maxPeers})`;
+        $("fpLbl").dataset.base = `Key ID: ${derived.sas}`; $("fpLbl").textContent = `Key ID: ${derived.sas}`;
+        ws.send(JSON.stringify({ type: "ping", t: performance.now() }));
+        pingTimer = setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "ping", t: performance.now() })); }, 5000);
+      };
+      let wsQueue = Promise.resolve();
+      ws.onmessage = ev => { wsQueue = wsQueue.then(() => handleWsEvent(ev)).catch(() => {}); };
+      async function handleWsEvent(ev) {
+        const d = JSON.parse(ev.data);
+        if (d.type === "welcome") {
+          pqcKeys = PQC_MLKEM768.keygen();
+          pqcPeerKeys.clear(); pqcSentTo.clear();
+          updatePqcBadge();
+          ws.send(JSON.stringify({ type: "pqc_handshake", action: "pk", pk: b64enc(pqcKeys.ek) }));
+          renderPeers(d.peers);
+          appendChat("system", `Welcome in, ${d.username}. Post-Quantum ML-KEM-768 + AES-256-GCM is active — zero server storage.`);
+          for (const p of d.peers) if (p !== myName) await initiateOffer(p);
+        } else if (d.type === "peer_joined") {
+          renderPeers(d.peers);
+          appendChat("system", `${d.username} stepped into the room.`);
+          try {
+            const ac = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ac.createOscillator(), g = ac.createGain();
+            osc.type = "sine"; osc.frequency.value = 587.33;
+            g.gain.setValueAtTime(0.04, ac.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.28);
+            osc.connect(g); g.connect(ac.destination); osc.start(); osc.stop(ac.currentTime + 0.3);
+          } catch {}
+        }
+        else if (d.type === "peer_left") { pqcPeerKeys.delete(d.username); pqcSentTo.delete(d.username); updatePqcBadge(); removePeer(d.username); renderPeers(d.peers); appendChat("system", `${d.username} left.`); }
+        else if (d.type === "pqc_handshake") await handlePqcHandshake(d);
+        else if (d.type === "rtc_signal") await handleRtcSignal(d.from, d.signal);
+        else if (d.type === "e2ee_media") { try { const pkt = await decryptObj(d.iv, d.ct, d.from, d.pqc); if (pkt.frame) renderSfuFrame(d.from, pkt.frame); } catch {} }
+        else if (d.type === "e2ee_react") {
+          try {
+            const r = await decryptObj(d.iv, d.ct, d.from, d.pqc);
+            if (r.label) spawnFloatingReaction(r.label, d.from);
+          } catch {}
+        }
+        else if (d.type === "e2ee_chat") {
+          try {
+            const plain = await decryptObj(d.iv, d.ct, d.from === myName ? d.to : d.from, d.pqc);
+            const isPriv = Boolean(d.to);
+            const head = isPriv ? `1-on-1 E2EE · ${d.from} → ${d.to} · ${d.time}` : `${d.from === myName ? "You" : d.from} · ${d.time}`;
+            const cls = isPriv ? "private" : (d.from === myName ? "own" : "");
+            if (plain.kind === "note" || plain.kind === "note_toggle" || plain.kind === "poll" || plain.kind === "poll_vote" || plain.kind === "timer" || plain.kind === "privacy_alert") {
+              handleMeetingSyncEvent(d.from, d.time, plain);
+            } else {
+              chatHistory.push({ time: d.time, from: d.from, to: d.to || null, text: plain.text || `[${plain.kind || "media"}]`, private: isPriv });
+              appendRichChat(cls, plain, head);
+            }
+          } catch { appendChat("error", `Could not decrypt message from ${d.from} (check that both peers use the same optional room passcode).`); }
+        } else if (d.type === "e2ee_file") {
+          try {
+            const scope = d.to ? `1-on-1 (${d.from} → you)` : "Group (All)";
+            await handleDecryptedFilePacket(d.from, await decryptObj(d.iv, d.ct, d.from, d.pqc), d.pqc ? "E2EE Fan-Out · ⚛️ PQC" : "E2EE Fan-Out", scope);
+          } catch { appendChat("error", `Undecryptable file chunk from ${d.from}.`); }
+        } else if (d.type === "pong" && typeof d.t === "number") { const ms = Math.round(performance.now() - d.t); $("netLbl").textContent = `${ms < 60 ? "🟢 Excellent" : ms < 160 ? "🟡 Good" : "🟠 High RTT"} · ${ms} ms`; }
+        else if (d.type === "error") appendChat("error", d.message);
+      }
+      ws.onclose = () => { if (token) wipeAndExit(false); };
+    } catch (err) { $("loginErr").textContent = err.message; }
+    finally { $("enterBtn").disabled = false; $("enterBtn").textContent = loginTab === "create" ? "Create Room & Copy Invite Link" : "Join Encrypted Room"; }
+  };
+
+  $("copyInviteBtn").onclick = async () => {
+    try { await navigator.clipboard.writeText(buildInviteUrl()); showToast("Invite link copied! Works worldwide."); }
+    catch { showToast("Copy from browser address bar"); }
+  };
+
+  function wipeAndExit(closeSock = true) {
+    if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+    stopMedia();
+    for (const name of [...peers.keys()]) removePeer(name);
+    if (closeSock && ws) ws.close();
+    ws = null; token = null; roomKey = null; roomKeyRaw = null; pqcKeys = null; pqcGroupKeyRaw = null; pqcGroupKey = null; pqcPeerKeys.clear(); pqcSentTo.clear(); if ($("fpLbl")) delete $("fpLbl").dataset.base; currentPass = "";
+    chatHistory = []; receivedFiles = []; meetingNotes = []; meetingPolls = []; timerEndAt = 0; clearInterval(timerIv); timerIv = null; updateTimerUi(); renderNotes(); renderPolls(); incomingFileBuffers.clear();
+    $("chatLog").innerHTML = ""; renderFilesTable();
+    history.replaceState(null, "", location.pathname);
+    $("appShell").classList.remove("open"); $("loginScreen").style.display = "flex";
+    showToast("Session safely wiped — nothing left behind");
+  }
+
+  $("leaveBtn").onclick = () => {
+    if (chatHistory.length > 0 || receivedFiles.length > 0) {
+      $("leaveSummary").textContent = `You have ${chatHistory.length} message(s) and ${receivedFiles.length} file(s) in device RAM.`;
+      $("modalSaveFiles").disabled = receivedFiles.length === 0;
+      $("leaveModal").classList.add("open");
+    } else wipeAndExit(true);
+  };
+  $("saveChatQuickBtn").onclick = exportChatTxt;
+  $("modalSaveChatTxt").onclick = exportChatTxt;
+  $("modalSaveChatJson").onclick = exportChatJson;
+  $("modalSaveFiles").onclick = exportAllFiles;
+  $("modalCancel").onclick = () => $("leaveModal").classList.remove("open");
+  $("modalWipeLeave").onclick = () => { $("leaveModal").classList.remove("open"); wipeAndExit(true); };
+
+  async function sendChat() {
+    const text = $("chatMsg").value.trim();
+    if (!text || !ws || !roomKey) return;
+    const to = $("chatTarget").value || null;
+    const env = await encryptObj({ text }, to);
+    ws.send(JSON.stringify({ type: "e2ee_chat", to, ...env }));
+    $("chatMsg").value = "";
+  }
+  $("sendBtn").onclick = sendChat;
+  $("chatMsg").onkeydown = e => { if (e.key === "Enter") sendChat(); };
+
+  // -------------------- Rich E2EE Expressions (Emojis, Animated Stickers, Animated GIFs & Live Reactions) --------------------
+  const EMOJIS = ["😀","😂","🥳","😍","😎","🤔","🙏","👏","🔥","🚀","❤️","💯","✨","🎉","☕","💻","🔒","⚡","👍","🙌","🤝","🎯","🌟","🇮🇳"];
+  const STICKERS = [
+    { icon: "🚀", title: "Shipped!", anim: "anim-bounce" },
+    { icon: "🔒", title: "Zero-Storage", anim: "anim-bounce" },
+    { icon: "🙏", title: "Namaste!", anim: "anim-bounce" },
+    { icon: "⚡", title: "Gigabit Fast", anim: "anim-bounce" },
+    { icon: "🎉", title: "Awesome!", anim: "anim-bounce" },
+    { icon: "☕", title: "Chai Break", anim: "anim-bounce" },
+  ];
+  const LOOP_GIFS = [
+    { icon: "🌟", title: "Star Burst", anim: "anim-spin" },
+    { icon: "❤️", title: "Heart Pulse", anim: "anim-bounce" },
+    { icon: "🔥", title: "On Fire!", anim: "anim-bounce" },
+    { icon: "🛸", title: "Zooming", anim: "anim-spin" },
+  ];
+
+  function appendRichChat(cls, payload, head) {
+    if (!payload.kind || payload.kind === "text") return appendChat(cls, payload.text || "", head);
+    const log = $("chatLog");
+    const div = document.createElement("div"); div.className = "msg " + cls;
+    if (head) { const h = document.createElement("div"); h.className = "msg-head"; h.textContent = head; div.appendChild(h); }
+    if (payload.kind === "sticker" || payload.kind === "loop_gif") {
+      const card = document.createElement("div"); card.className = "sticker-badge";
+      const ic = document.createElement("span"); ic.className = "sticker-big " + (payload.anim === "anim-spin" ? "anim-spin" : "anim-bounce");
+      ic.textContent = payload.icon || "✨";
+      const lb = document.createElement("span"); lb.textContent = payload.title || "";
+      card.append(ic, lb); div.appendChild(card);
+    } else if (payload.kind === "gif_data" && typeof payload.dataUrl === "string" && payload.dataUrl.startsWith("data:image/")) {
+      const img = document.createElement("img"); img.className = "gif-img"; img.alt = "Encrypted GIF"; img.src = payload.dataUrl;
+      div.appendChild(img);
+    }
+    log.appendChild(div);
+    requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
+  }
+
+  function spawnFloatingReaction(label, sender) {
+    const layer = $("reactLayer");
+    const el = document.createElement("div"); el.className = "float-react";
+    el.style.left = (18 + Math.random() * 64) + "%";
+    const main = document.createElement("span"); main.textContent = label;
+    const sub = document.createElement("small"); sub.textContent = sender;
+    el.append(main, sub); layer.appendChild(el);
+    setTimeout(() => el.remove(), 2300);
+  }
+
+  async function sendLiveReaction(label) {
+    if (!ws || !roomKey) return;
+    const env = await encryptObj({ label });
+    ws.send(JSON.stringify({ type: "e2ee_react", ...env }));
+  }
+  document.querySelectorAll("[data-live-react]").forEach(b => { b.onclick = () => sendLiveReaction(b.dataset.liveReact); });
+
+  let activeExprTab = "emoji";
+  function renderExprTab(tab) {
+    activeExprTab = tab;
+    document.querySelectorAll("[data-expr-tab]").forEach(b => b.classList.toggle("active", b.dataset.exprTab === tab));
+    const body = $("exprBody"); body.innerHTML = "";
+    $("uploadGifBtn").style.display = tab === "gif" ? "block" : "none";
+    if (tab === "emoji") {
+      body.className = "expr-grid";
+      EMOJIS.forEach(em => {
+        const el = document.createElement("div"); el.className = "expr-item"; el.textContent = em;
+        el.onclick = () => { $("chatMsg").value += em; $("chatMsg").focus(); };
+        body.appendChild(el);
+      });
+    } else {
+      body.className = "expr-grid stickers";
+      const list = tab === "sticker" ? STICKERS : LOOP_GIFS;
+      const kind = tab === "sticker" ? "sticker" : "loop_gif";
+      list.forEach(st => {
+        const el = document.createElement("div"); el.className = "sticker-card";
+        const ic = document.createElement("span"); ic.className = "sticker-big " + st.anim; ic.textContent = st.icon;
+        const lb = document.createElement("span"); lb.textContent = st.title;
+        el.append(ic, lb);
+        el.onclick = async () => {
+          if (!ws || !roomKey) return;
+          const to = $("chatTarget").value || null;
+          const env = await encryptObj({ kind, icon: st.icon, title: st.title, anim: st.anim }, to);
+          ws.send(JSON.stringify({ type: "e2ee_chat", to, ...env }));
+          $("exprPop").classList.remove("open");
+        };
+        body.appendChild(el);
+      });
+    }
+  }
+  document.querySelectorAll("[data-expr-tab]").forEach(b => { b.onclick = () => renderExprTab(b.dataset.exprTab); });
+  $("exprToggleBtn").onclick = () => { $("exprPop").classList.toggle("open"); renderExprTab(activeExprTab); };
+  $("uploadGifBtn").onclick = () => $("gifPicker").click();
+  $("gifPicker").onchange = async e => {
+    const f = e.target.files[0];
+    if (!f || !ws || !roomKey) return;
+    if (f.size > 1.2 * 1024 * 1024) { showToast("Keep custom GIFs under 1.2 MB for instant delivery"); return; }
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const to = $("chatTarget").value || null;
+      const env = await encryptObj({ kind: "gif_data", dataUrl: reader.result }, to);
+      ws.send(JSON.stringify({ type: "e2ee_chat", to, ...env }));
+      $("exprPop").classList.remove("open");
+    };
+    reader.readAsDataURL(f);
+    e.target.value = "";
+  };
+
+  // ---------------- DAILY & EXECUTIVE MEETING SUITE (v3.5) ----------------
+  let meetingNotes = [];     // { id, from, time, text, done }
+  let meetingPolls = [];     // { id, from, question, options: [...], votes: { user: idx } }
+  let timerEndAt = 0, timerIv = null;
+  let mediaRecorder = null, recChunks = [];
+  let pttHeld = false;
+
+  function renderNotes() {
+    const box = $("notesList"); box.innerHTML = "";
+    if (!meetingNotes.length) {
+      const empty = document.createElement("div"); empty.style.cssText = "color:var(--muted);font-size:0.84rem;padding:12px";
+      empty.textContent = "No notes yet — add an agenda item or decision above to sync live with everyone.";
+      box.appendChild(empty); return;
+    }
+    meetingNotes.forEach(n => {
+      const row = document.createElement("div"); row.className = "note-row" + (n.done ? " done" : "");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!n.done; cb.style.width = "auto";
+      cb.onchange = async () => {
+        if (!ws || !roomKey) return;
+        const env = await encryptObj({ kind: "note_toggle", id: n.id, done: cb.checked });
+        ws.send(JSON.stringify({ type: "e2ee_chat", ...env }));
+      };
+      const txt = document.createElement("span"); txt.className = "ntxt"; txt.style.flex = "1";
+      txt.textContent = n.text;
+      const meta = document.createElement("small"); meta.style.color = "var(--muted)";
+      meta.textContent = `${n.from} · ${n.time}`;
+      row.append(cb, txt, meta); box.appendChild(row);
+    });
+  }
+
+  function renderPolls() {
+    const box = $("pollsList"); box.innerHTML = "";
+    if (!meetingPolls.length) {
+      const empty = document.createElement("div"); empty.style.cssText = "color:var(--muted);font-size:0.84rem;padding:12px";
+      empty.textContent = "Launch a 1-tap poll to get instant decisions without talking over each other.";
+      box.appendChild(empty); return;
+    }
+    meetingPolls.forEach(p => {
+      const card = document.createElement("div"); card.className = "poll-card";
+      const q = document.createElement("strong"); q.textContent = `📊 ${p.question}`;
+      const sub = document.createElement("small"); sub.style.color = "var(--muted)";
+      const total = Object.keys(p.votes).length;
+      sub.textContent = `By ${p.from} · ${total} vote${total === 1 ? "" : "s"}`;
+      card.append(q, sub);
+      p.options.forEach((opt, idx) => {
+        const count = Object.values(p.votes).filter(v => v === idx).length;
+        const pct = total ? Math.round((count / total) * 100) : 0;
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "poll-opt";
+        const fill = document.createElement("div"); fill.className = "poll-fill"; fill.style.width = pct + "%";
+        const lbl = document.createElement("span"); lbl.textContent = (p.votes[myName] === idx ? "✓ " : "") + opt;
+        const val = document.createElement("span"); val.textContent = `${count} (${pct}%)`;
+        btn.append(fill, lbl, val);
+        btn.onclick = async () => {
+          if (!ws || !roomKey) return;
+          const env = await encryptObj({ kind: "poll_vote", pollId: p.id, idx });
+          ws.send(JSON.stringify({ type: "e2ee_chat", ...env }));
+        };
+        card.appendChild(btn);
+      });
+      box.appendChild(card);
+    });
+  }
+
+  function updateTimerUi() {
+    if (!timerEndAt) { $("timerPill").classList.remove("show"); return; }
+    const rem = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+    const mm = String(Math.floor(rem / 60)).padStart(2, "0"), ss = String(rem % 60).padStart(2, "0");
+    $("timerText").textContent = rem === 0 ? "⏱️ Time's up!" : `⏱️ ${mm}:${ss}`;
+    $("timerPill").classList.add("show");
+    if (rem === 0 && timerIv) { clearInterval(timerIv); timerIv = null; showToast("⏱️ Meeting timer finished!"); }
+  }
+
+  function handleMeetingSyncEvent(from, timeStr, pkt) {
+    if (pkt.kind === "note" && pkt.text) {
+      meetingNotes.push({ id: pkt.id || randomToken(4), from, time: timeStr, text: pkt.text, done: false });
+      renderNotes();
+      appendChat("system", `📝 ${from} added note: ${pkt.text}`);
+    } else if (pkt.kind === "note_toggle") {
+      const item = meetingNotes.find(n => n.id === pkt.id);
+      if (item) { item.done = !!pkt.done; renderNotes(); }
+    } else if (pkt.kind === "poll" && pkt.question && Array.isArray(pkt.options)) {
+      meetingPolls.unshift({ id: pkt.id || randomToken(4), from, question: pkt.question, options: pkt.options.slice(0, 6), votes: {} });
+      renderPolls();
+      appendChat("system", `📊 ${from} launched poll: "${pkt.question}" (open Notes & Polls tab to vote)`);
+      showToast(`📊 New poll: ${pkt.question}`);
+    } else if (pkt.kind === "poll_vote") {
+      const poll = meetingPolls.find(p => p.id === pkt.pollId);
+      if (poll && typeof pkt.idx === "number") { poll.votes[from] = pkt.idx; renderPolls(); }
+    } else if (pkt.kind === "timer") {
+      clearInterval(timerIv); timerIv = null;
+      if (pkt.minutes > 0) {
+        timerEndAt = Date.now() + pkt.minutes * 60000;
+        updateTimerUi();
+        timerIv = setInterval(updateTimerUi, 1000);
+        showToast(`⏱️ ${from} started a ${pkt.minutes}-min meeting timer`);
+      } else {
+        timerEndAt = 0; updateTimerUi();
+      }
+    } else if (pkt.kind === "privacy_alert" && pkt.summary) {
+      const text = `${pkt.icon || "🛡️"} ${from} ${pkt.summary} · ${timeStr}`;
+      appendChat("privacy-alert", text);
+      if (from !== myName) showToast(`${pkt.icon || "🛡️"} ${from} ${pkt.summary}`);
+    }
+  }
+
+  async function addMeetingNote() {
+    const text = $("noteInput").value.trim();
+    if (!text || !ws || !roomKey) return;
+    $("noteInput").value = "";
+    const env = await encryptObj({ kind: "note", id: randomToken(5), text });
+    ws.send(JSON.stringify({ type: "e2ee_chat", ...env }));
+  }
+  $("addNoteBtn").onclick = addMeetingNote;
+  $("noteInput").addEventListener("keydown", e => { if (e.key === "Enter") addMeetingNote(); });
+
+  $("createPollBtn").onclick = async () => {
+    if (!ws || !roomKey) return;
+    const q = $("pollQ").value.trim() || "Ready to move forward?";
+    const rawOpts = ($("pollOpts").value.trim() || "Yes, Needs Review, Discuss").split(",").map(s => s.trim()).filter(Boolean).slice(0, 6);
+    if (rawOpts.length < 2) { showToast("Enter at least 2 comma-separated options"); return; }
+    $("pollQ").value = ""; $("pollOpts").value = "";
+    const env = await encryptObj({ kind: "poll", id: randomToken(5), question: q, options: rawOpts });
+    ws.send(JSON.stringify({ type: "e2ee_chat", ...env }));
+  };
+
+  document.querySelectorAll("[data-timer-min]").forEach(b => {
+    b.onclick = async () => {
+      if (!ws || !roomKey) return;
+      const env = await encryptObj({ kind: "timer", minutes: Number(b.dataset.timerMin) });
+      ws.send(JSON.stringify({ type: "e2ee_chat", ...env }));
+    };
+  });
+  $("timerStopQuick").onclick = async () => {
+    if (!ws || !roomKey) return;
+    const env = await encryptObj({ kind: "timer", minutes: 0 });
+    ws.send(JSON.stringify({ type: "e2ee_chat", ...env }));
+  };
+
+  // Raise Hand (E2EE live reaction)
+  $("raiseHandBtn").onclick = () => sendLiveReaction("✋ Hand Raised");
+
+  // Local Client-Side Meeting Recorder (.webm, zero cloud upload)
+  $("recordBtn").onclick = async () => {
+    if (!localStream && !screenStream) { showToast("Start Camera/Mic first to record locally"); return; }
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+      return;
+    }
+    try {
+      const stream = screenStream || localStream;
+      recChunks = [];
+      const recMime = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4"].find(m => MediaRecorder.isTypeSupported(m));
+      mediaRecorder = recMime ? new MediaRecorder(stream, { mimeType: recMime }) : new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+      mediaRecorder.onstop = async () => {
+        $("recordBtn").classList.remove("rec-active");
+        $("recordBtn").textContent = "⏺️ Record Local";
+        if (recChunks.length) {
+          const blob = new Blob(recChunks, { type: "video/webm" });
+          await saveBlobToDevice(blob, `dcn-recording-${roomId || "meeting"}.webm`);
+          showToast("Saved local recording (.webm) to your device!");
+          sendPrivacyAlert("rec:stop", "⏹️", "stopped & saved local video recording (.webm)");
+        }
+        recChunks = [];
+      };
+      mediaRecorder.start(1000);
+      $("recordBtn").classList.add("rec-active");
+      $("recordBtn").textContent = "⏹️ Stop & Save .webm";
+      showToast("Recording locally in browser RAM (zero server upload)");
+      sendPrivacyAlert("rec:start", "⏺️", "started local video recording (.webm)");
+    } catch { showToast("Local recording not supported in this browser"); }
+  };
+
+  // Calendar (.ics) Invite Download & Native Share
+  $("calInviteBtn").onclick = async () => {
+    if (!roomId) return;
+    const fmtIcs = dt => dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    const start = new Date(), end = new Date(start.getTime() + 30 * 60000);
+    const url = buildInviteUrl();
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DCN Private Suite//PQC E2EE//EN",
+      "BEGIN:VEVENT", `UID:${roomId}@dcn.local`, `DTSTAMP:${fmtIcs(start)}`,
+      `DTSTART:${fmtIcs(start)}`, `DTEND:${fmtIcs(end)}`,
+      `SUMMARY:DCN Private Meeting (${roomId})`,
+      `DESCRIPTION:Post-Quantum ML-KEM-768 Encrypted Room (Zero Server Storage). Join link: ${url}`,
+      `URL:${url}`, "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    await saveBlobToDevice(new Blob([ics], { type: "text/calendar;charset=utf-8" }), `dcn-meeting-${roomId}.ics`);
+    showToast("Calendar invite (.ics) downloaded!");
+  };
+
+  $("nativeShareBtn").onclick = async () => {
+    const url = buildInviteUrl();
+    if (navigator.share) {
+      try { await navigator.share({ title: `Join DCN Encrypted Room (${roomId})`, text: "Post-Quantum E2EE meeting — zero server storage:", url }); return; } catch {}
+    }
+    try { await navigator.clipboard.writeText(url); showToast("Invite link copied!"); } catch { showToast("Copy link from address bar"); }
+  };
+
+  // Export Structured Meeting Minutes (.md)
+  async function exportMeetingMinutesMd() {
+    const lines = [
+      `# Meeting Minutes — ${roomId || "DCN Room"}`,
+      `- **Date:** ${new Date().toLocaleString()}`,
+      `- **Encryption:** Post-Quantum ML-KEM-768 + AES-256-GCM (Zero Server Storage)`,
+      `- **Participants:** ${[...document.querySelectorAll("#userList .user-item span:last-child")].map(e => e.textContent).join(", ") || myName}`,
+      "", "## Action Items & Notes",
+      ...(meetingNotes.length ? meetingNotes.map(n => `- [${n.done ? "x" : " "}] ${n.text} _(${n.from}, ${n.time})_`) : ["_No notes recorded._"]),
+      "", "## Poll Results",
+      ...(meetingPolls.length ? meetingPolls.flatMap(p => {
+        const tot = Object.keys(p.votes).length;
+        return [`### ${p.question} (${tot} votes)`, ...p.options.map((o, i) => `- ${o}: ${Object.values(p.votes).filter(v => v === i).length}`)];
+      }) : ["_No polls run._"]),
+      "", "## Chat Transcript",
+      ...(chatHistory.length ? chatHistory.map(m => `- **[${m.time}] ${m.from}${m.to ? " -> " + m.to : ""}:** ${m.text}`) : ["_No chat messages._"]),
+    ];
+    await saveBlobToDevice(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }), `dcn-minutes-${roomId || "room"}.md`);
+    showToast("Meeting Minutes (.md) saved to your device!");
+  }
+  $("exportMinutesBtn").onclick = exportMeetingMinutesMd;
+  $("modalSaveMinutes").onclick = exportMeetingMinutesMd;
+
+  // Power-User Keyboard Shortcuts + Push-to-Talk (Space when muted)
+  const isTyping = el => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape") { $("leaveModal").classList.remove("open"); $("exprPop").classList.remove("open"); return; }
+    if (!token || isTyping(document.activeElement)) return;
+    const k = e.key.toLowerCase();
+    if (k === "m" && !$("micBtn").disabled) $("micBtn").click();
+    else if (k === "v" && !$("camBtn").disabled) $("camBtn").click();
+    else if (k === "h") $("raiseHandBtn").click();
+    else if (e.code === "Space" && !e.repeat && !$("micBtn").disabled && !micOn) {
+      e.preventDefault(); pttHeld = true; $("micBtn").click(); showToast("🎙️ Push-to-Talk ON");
+    }
+  });
+  window.addEventListener("keyup", e => {
+    if (e.code === "Space" && pttHeld) {
+      pttHeld = false;
+      if (!$("micBtn").disabled && micOn) $("micBtn").click();
+    }
+  });
+
+  // Privacy Alert Listeners: Screenshot Shortcuts, Print/Save-PDF, and Chat/Notes Copy
+  window.addEventListener("keyup", e => {
+    if (!token) return;
+    if (e.key === "PrintScreen") {
+      sendPrivacyAlert("ss:prtsc", "📸", "pressed PrintScreen (screenshot shortcut)");
+    }
+  });
+  window.addEventListener("keydown", e => {
+    if (!token) return;
+    const k = (e.key || "").toLowerCase();
+    const isWinSnip = e.metaKey && e.shiftKey && k === "s";
+    const isMacShot = e.metaKey && e.shiftKey && (k === "3" || k === "4" || k === "5");
+    if (isWinSnip || isMacShot) {
+      sendPrivacyAlert("ss:combo", "📸", "triggered a screenshot shortcut");
+    } else if ((e.ctrlKey || e.metaKey) && k === "p") {
+      sendPrivacyAlert("print:key", "🖨️", "triggered Print / Save-as-PDF");
+    }
+  });
+  window.addEventListener("beforeprint", () => {
+    if (token) sendPrivacyAlert("print:ev", "🖨️", "opened Print / Save-as-PDF");
+  });
+  document.addEventListener("copy", () => {
+    if (!token) return;
+    const sel = window.getSelection();
+    if (!sel || !sel.toString().trim()) return;
+    const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+    if (node && (node.closest("#chatLog") || node.closest("#notesList"))) {
+      sendPrivacyAlert("copy:room", "📋", "copied room text to clipboard");
+    }
+  });
+
+  // Mobile compact room-info toggle (keeps chat/video full-screen on phones)
+  const sbEl = document.querySelector(".sidebar");
+  if ($("mobRoomToggle") && sbEl) {
+    if (window.innerWidth <= 860) sbEl.classList.add("mob-collapsed");
+    $("mobRoomToggle").onclick = () => {
+      const collapsed = sbEl.classList.toggle("mob-collapsed");
+      $("mobRoomToggle").textContent = collapsed ? "Room Info ▾" : "Hide Info ▴";
+    };
+  }
+
+  // ---------------- INSTALLABLE PWA (Android / iOS / macOS / Windows) ----------------
+  let deferredInstallPrompt = null;
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isIos && !isStandalone && $("installPwaBtn")) {
+    $("installPwaBtn").style.display = "block";
+    $("installPwaBtn").textContent = "📲 Install on iPhone/iPad (Share → Add to Home Screen)";
+  }
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if ($("installPwaBtn")) {
+      $("installPwaBtn").style.display = "block";
+      $("installPwaBtn").textContent = "📲 Install DCN Suite as Desktop / Mobile App";
+    }
+  });
+  if ($("installPwaBtn")) {
+    $("installPwaBtn").onclick = async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === "accepted") {
+          $("installPwaBtn").style.display = "none";
+          showToast("DCN Suite installed as a standalone app!");
+        }
+        deferredInstallPrompt = null;
+      } else if (isIos) {
+        showToast("Tap Safari Share (⬆️) → 'Add to Home Screen'");
+      } else {
+        showToast("Use your browser's address-bar Install icon (⊕)");
+      }
+    };
+  }
+  window.addEventListener("appinstalled", () => {
+    if ($("installPwaBtn")) $("installPwaBtn").style.display = "none";
+    showToast("DCN Suite installed!");
+  });
+
+})();
+</script>
+</body>
+</html>

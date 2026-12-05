@@ -1,0 +1,5 @@
+-r requirements.txt
+pillow>=10.0.0
+numpy>=1.26.0
+opencv-python>=4.9.0
+sounddevice>=0.4.6
