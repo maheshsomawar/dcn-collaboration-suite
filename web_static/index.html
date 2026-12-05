@@ -299,6 +299,19 @@
   .poll-opt span { position: relative; z-index: 1; }
   .rec-active { background: rgba(185, 28, 28, 0.14) !important; color: var(--bad) !important; border-color: var(--bad) !important; }
   .kbd-hint { font-size: 0.74rem; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+  .nav-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700; display: none; align-items: center; justify-content: center; }
+  .nav-badge.show { display: inline-flex; }
+  .typing-bar { min-height: 18px; font-size: 0.76rem; color: var(--muted); font-style: italic; padding: 0 4px; }
+  .reply-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; border-radius: 9px; background: var(--panel2); border-left: 3px solid var(--accent); font-size: 0.8rem; color: var(--muted); }
+  .reply-bar.show { display: flex; }
+  .msg-quote { font-size: 0.77rem; padding: 4px 8px; margin-bottom: 5px; border-left: 2.5px solid var(--accent); background: rgba(28, 25, 23, 0.06); border-radius: 5px; opacity: 0.9; }
+  .msg.own .msg-quote { border-left-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.14); }
+  .msg-reply-btn { background: none; border: none; box-shadow: none; padding: 1px 6px; font-size: 0.7rem; color: var(--muted); margin-left: 6px; opacity: 0.7; }
+  .msg-reply-btn:hover { opacity: 1; background: transparent; text-decoration: underline; }
+  .msg.own .msg-reply-btn { color: rgba(255,255,255,0.8); }
+  .chat-search { width: 170px; padding: 6px 10px; font-size: 0.8rem; }
+  .reconn-banner { display: none; padding: 7px 12px; border-radius: 9px; background: rgba(161, 92, 7, 0.12); border: 1px solid rgba(161, 92, 7, 0.35); color: var(--warn); font-size: 0.8rem; font-weight: 600; text-align: center; }
+  .reconn-banner.show { display: block; }
 
   /* Mobile Room Drawer Toggle */
   .mob-top-bar { display: none; }
@@ -472,10 +485,10 @@
       </div>
 
       <nav class="nav">
-        <button data-page="chat" class="active"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Chat</button>
+        <button data-page="chat" class="active"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Chat<span id="badge-chat" class="nav-badge">0</span></button>
         <button data-page="meeting"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg> Video Meeting</button>
-        <button data-page="files"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Files</button>
-        <button data-page="notes"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Notes &amp; Polls</button>
+        <button data-page="files"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Files<span id="badge-files" class="nav-badge">0</span></button>
+        <button data-page="notes"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Notes &amp; Polls<span id="badge-notes" class="nav-badge">0</span></button>
       </nav>
 
       <button id="leaveBtn" class="danger" style="width:100%">Leave Room</button>
@@ -486,6 +499,7 @@
     </aside>
 
     <main class="main">
+      <div id="reconnBanner" class="reconn-banner">Connection interrupted — reconnecting with ML-KEM-768 PQC...</div>
       <!-- CHAT -->
       <section id="page-chat" class="page active">
         <div class="page-head">
@@ -498,6 +512,7 @@
             <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
             <button type="button" class="emoji-btn" data-emoji="✅">✅</button>
             <button type="button" class="emoji-btn" data-emoji="🚀">🚀</button>
+            <input id="chatSearch" class="chat-search" placeholder="Search chat..." />
             <button id="saveChatQuickBtn">Save Locally</button>
           </div>
         </div>
@@ -508,6 +523,8 @@
             <div id="userList"></div>
           </div>
         </div>
+        <div id="typingBar" class="typing-bar"></div>
+        <div id="replyBar" class="reply-bar"><span id="replyPreview"></span><button type="button" id="cancelReplyBtn" style="padding:2px 8px;font-size:0.74rem">Cancel</button></div>
         <div class="chat-input">
           <select id="chatTarget" style="width:168px;flex-shrink:0"><option value="">Everyone (Group)</option></select>
           <input id="chatMsg" placeholder="Write an encrypted message..." />
@@ -664,6 +681,36 @@
   let chatHistory = [], receivedFiles = [];
   const peers = new Map();
   const incomingFileBuffers = new Map();
+  let activePage = "chat", manualLeave = false, reconnAttempts = 0, reconnTimer = null;
+  let replyTo = null, lastTypingSent = 0;
+  const typingPeers = new Map();
+  const unreadCounts = { chat: 0, files: 0, notes: 0 };
+
+  function bumpBadge(page) {
+    if (activePage === page) return;
+    unreadCounts[page] = (unreadCounts[page] || 0) + 1;
+    const b = $("badge-" + page);
+    if (b) { b.textContent = unreadCounts[page] > 99 ? "99+" : String(unreadCounts[page]); b.classList.add("show"); }
+  }
+  function clearBadge(page) {
+    unreadCounts[page] = 0;
+    const b = $("badge-" + page);
+    if (b) { b.textContent = "0"; b.classList.remove("show"); }
+  }
+  function renderTyping() {
+    const names = [...typingPeers.keys()];
+    $("typingBar").textContent = names.length ? `${names.join(", ")} ${names.length === 1 ? "is" : "are"} typing...` : "";
+  }
+  function setReplyTarget(from, snippet) {
+    replyTo = { from, snippet: String(snippet || "").slice(0, 90) };
+    $("replyPreview").textContent = `Replying to ${replyTo.from}: "${replyTo.snippet}"`;
+    $("replyBar").classList.add("show");
+    $("chatMsg").focus();
+  }
+  function clearReplyTarget() {
+    replyTo = null;
+    $("replyBar").classList.remove("show");
+  }
 
   // Toast helper
   let toastTimer = null;
@@ -1195,15 +1242,33 @@ const PQC_MLKEM768 = (() => {
       document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
-      $("page-" + btn.dataset.page).classList.add("active");
+      activePage = btn.dataset.page;
+      $("page-" + activePage).classList.add("active");
+      clearBadge(activePage);
     };
   });
 
-  function appendChat(cls, text, head = "") {
+  function appendChat(cls, text, head = "", quote = null, senderName = "") {
     const log = $("chatLog");
     const div = document.createElement("div"); div.className = "msg " + cls;
-    if (head) { const h = document.createElement("div"); h.className = "msg-head"; h.textContent = head; div.appendChild(h); }
+    div.dataset.searchText = (text + " " + head).toLowerCase();
+    if (head) {
+      const h = document.createElement("div"); h.className = "msg-head"; h.textContent = head;
+      if (senderName && cls !== "system" && cls !== "error" && cls !== "privacy-alert") {
+        const rb = document.createElement("button"); rb.type = "button"; rb.className = "msg-reply-btn"; rb.textContent = "Reply";
+        rb.onclick = () => setReplyTarget(senderName, text);
+        h.appendChild(rb);
+      }
+      div.appendChild(h);
+    }
+    if (quote && quote.from && quote.snippet) {
+      const q = document.createElement("div"); q.className = "msg-quote";
+      q.textContent = `${quote.from}: ${quote.snippet}`;
+      div.appendChild(q);
+    }
     const body = document.createElement("div"); body.textContent = text; div.appendChild(body);
+    const qFilter = ($("chatSearch") && $("chatSearch").value || "").trim().toLowerCase();
+    if (qFilter && !div.dataset.searchText.includes(qFilter)) div.style.display = "none";
     log.appendChild(div); log.scrollTop = log.scrollHeight;
   }
 
@@ -1445,6 +1510,7 @@ const PQC_MLKEM768 = (() => {
         if (verifySha !== st.sha256) { $("fileStatus").textContent = `SHA-256 FAILED for '${st.name}' — discarded.`; return; }
         receivedFiles.push({ id: pkt.id, name: st.name, from: st.from, scope: st.scope, size: st.size, sha256: verifySha, transport: st.transport, blob });
         renderFilesTable();
+        bumpBadge("files");
         showToast(`Received '${st.name}' (⚛️ PQC + SHA-256 verified)`);
         const fCard = document.createElement("div"); fCard.className = "msg";
         const fHead = document.createElement("div"); fHead.className = "msg-head"; fHead.textContent = `📁 ${st.from} shared a file (${(st.size / 1024).toFixed(1)} KB · ${st.transport})`;
@@ -1557,25 +1623,66 @@ const PQC_MLKEM768 = (() => {
       const res = await fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ room: rId, username: name, mode, code: $("serverCode").value }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Could not join room.");
-      roomKey = derived.key; token = data.token; myName = data.username; roomId = data.room;
+      manualLeave = false; reconnAttempts = 0; $("reconnBanner").classList.remove("show"); roomKey = derived.key; token = data.token; myName = data.username; roomId = data.room;
       roomMode = data.mode; maxPeers = data.max_peers; currentPass = pass; iceServers = data.ice_servers || [];
 
       const inviteUrl = buildInviteUrl();
       if (loginTab === "create" && navigator.clipboard) { try { await navigator.clipboard.writeText(inviteUrl); showToast("Invite link copied! Share it worldwide."); } catch {} }
       history.replaceState(null, "", "#" + new URLSearchParams({ room: roomId, mode: roomMode, key: currentPass }).toString());
 
+      let wsQueue = Promise.resolve();
+      function bindRoomSocket(sock, isReconnect) {
+        sock.onopen = () => {
+          reconnAttempts = 0;
+          $("reconnBanner").classList.remove("show");
+          $("reconnBanner").textContent = "Connection interrupted — reconnecting with ML-KEM-768 PQC...";
+          if (isReconnect) {
+            showToast("Reconnected with ML-KEM-768 PQC!");
+          } else {
+            $("loginScreen").style.display = "none"; $("appShell").classList.add("open");
+            $("roomTitle").textContent = roomId;
+            $("modeMeta").textContent = roomMode === "direct" ? "1-on-1 Direct (max 2)" : `Group Discussion (max ${maxPeers})`;
+            $("fpLbl").dataset.base = `Key ID: ${derived.sas}`; $("fpLbl").textContent = `Key ID: ${derived.sas}`;
+          }
+          if (pingTimer) clearInterval(pingTimer);
+          sock.send(JSON.stringify({ type: "ping", t: performance.now() }));
+          pingTimer = setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "ping", t: performance.now() })); }, 5000);
+        };
+        sock.onmessage = ev => { wsQueue = wsQueue.then(() => handleWsEvent(ev)).catch(() => {}); };
+        sock.onclose = () => { if (ws === sock) scheduleReconnect(); };
+      }
+      function scheduleReconnect() {
+        if (manualLeave || !token) return;
+        if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+        const banner = $("reconnBanner");
+        banner.classList.add("show");
+        if (reconnAttempts >= 5) {
+          banner.textContent = "Disconnected — please rejoin the room.";
+          return;
+        }
+        const delay = Math.min(8000, 1000 * Math.pow(2, reconnAttempts++));
+        banner.textContent = `Connection interrupted — reconnecting in ${Math.round(delay / 1000)}s (attempt ${reconnAttempts}/5)...`;
+        clearTimeout(reconnTimer);
+        reconnTimer = setTimeout(async () => {
+          if (manualLeave || !roomId) return;
+          try {
+            const rr = await fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ room: roomId, username: myName, mode: roomMode, code: $("serverCode").value }) });
+            const rd = await rr.json();
+            if (!rr.ok) throw new Error(rd.detail || "Rejoin failed");
+            token = rd.token; myName = rd.username;
+            const pr = location.protocol === "https:" ? "wss" : "ws";
+            ws = new WebSocket(`${pr}://${location.host}/ws/room?token=${encodeURIComponent(token)}`);
+            bindRoomSocket(ws, true);
+          } catch {
+            banner.textContent = "Reconnecting... check your internet connection.";
+            scheduleReconnect();
+          }
+        }, delay);
+      }
+
       const proto = location.protocol === "https:" ? "wss" : "ws";
       ws = new WebSocket(`${proto}://${location.host}/ws/room?token=${encodeURIComponent(token)}`);
-      ws.onopen = () => {
-        $("loginScreen").style.display = "none"; $("appShell").classList.add("open");
-        $("roomTitle").textContent = roomId;
-        $("modeMeta").textContent = roomMode === "direct" ? "1-on-1 Direct (max 2)" : `Group Discussion (max ${maxPeers})`;
-        $("fpLbl").dataset.base = `Key ID: ${derived.sas}`; $("fpLbl").textContent = `Key ID: ${derived.sas}`;
-        ws.send(JSON.stringify({ type: "ping", t: performance.now() }));
-        pingTimer = setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "ping", t: performance.now() })); }, 5000);
-      };
-      let wsQueue = Promise.resolve();
-      ws.onmessage = ev => { wsQueue = wsQueue.then(() => handleWsEvent(ev)).catch(() => {}); };
+      bindRoomSocket(ws, false);
       async function handleWsEvent(ev) {
         const d = JSON.parse(ev.data);
         if (d.type === "welcome") {
@@ -1605,7 +1712,13 @@ const PQC_MLKEM768 = (() => {
         else if (d.type === "e2ee_react") {
           try {
             const r = await decryptObj(d.iv, d.ct, d.from, d.pqc);
-            if (r.label) spawnFloatingReaction(r.label, d.from);
+            if (r.typing && d.from !== myName) {
+              clearTimeout(typingPeers.get(d.from));
+              typingPeers.set(d.from, setTimeout(() => { typingPeers.delete(d.from); renderTyping(); }, 2600));
+              renderTyping();
+            } else if (r.label) {
+              spawnFloatingReaction(r.label, d.from);
+            }
           } catch {}
         }
         else if (d.type === "e2ee_chat") {
@@ -1618,7 +1731,7 @@ const PQC_MLKEM768 = (() => {
               handleMeetingSyncEvent(d.from, d.time, plain);
             } else {
               chatHistory.push({ time: d.time, from: d.from, to: d.to || null, text: plain.text || `[${plain.kind || "media"}]`, private: isPriv });
-              appendRichChat(cls, plain, head);
+              plain.senderName = d.from; appendRichChat(cls, plain, head); if (d.from !== myName) bumpBadge("chat");
             }
           } catch { appendChat("error", `Could not decrypt message from ${d.from} (check that both peers use the same optional room passcode).`); }
         } else if (d.type === "e2ee_file") {
@@ -1629,7 +1742,6 @@ const PQC_MLKEM768 = (() => {
         } else if (d.type === "pong" && typeof d.t === "number") { const ms = Math.round(performance.now() - d.t); $("netLbl").textContent = `${ms < 60 ? "🟢 Excellent" : ms < 160 ? "🟡 Good" : "🟠 High RTT"} · ${ms} ms`; }
         else if (d.type === "error") appendChat("error", d.message);
       }
-      ws.onclose = () => { if (token) wipeAndExit(false); };
     } catch (err) { $("loginErr").textContent = err.message; }
     finally { $("enterBtn").disabled = false; $("enterBtn").textContent = loginTab === "create" ? "Create Room & Copy Invite Link" : "Join Encrypted Room"; }
   };
@@ -1640,6 +1752,7 @@ const PQC_MLKEM768 = (() => {
   };
 
   function wipeAndExit(closeSock = true) {
+    manualLeave = true; clearTimeout(reconnTimer); $("reconnBanner").classList.remove("show"); clearReplyTarget(); typingPeers.forEach(t => clearTimeout(t)); typingPeers.clear(); renderTyping(); ["chat","files","notes"].forEach(clearBadge);
     if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
     stopMedia();
     for (const name of [...peers.keys()]) removePeer(name);
@@ -1670,11 +1783,30 @@ const PQC_MLKEM768 = (() => {
     const text = $("chatMsg").value.trim();
     if (!text || !ws || !roomKey) return;
     const to = $("chatTarget").value || null;
-    const env = await encryptObj({ text }, to);
+    const payload = replyTo ? { text, reply: replyTo } : { text };
+    const env = await encryptObj(payload, to);
+    clearReplyTarget();
     ws.send(JSON.stringify({ type: "e2ee_chat", to, ...env }));
     $("chatMsg").value = "";
   }
   $("sendBtn").onclick = sendChat;
+  $("cancelReplyBtn").onclick = clearReplyTarget;
+  $("chatSearch").oninput = e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#chatLog .msg").forEach(m => {
+      const txt = m.dataset.searchText || m.textContent.toLowerCase();
+      m.style.display = (!q || txt.includes(q)) ? "" : "none";
+    });
+  };
+  $("chatMsg").addEventListener("input", async () => {
+    const t = Date.now();
+    if (!ws || ws.readyState !== 1 || !roomKey || t - lastTypingSent < 1800) return;
+    lastTypingSent = t;
+    try {
+      const env = await encryptObj({ typing: true });
+      ws.send(JSON.stringify({ type: "e2ee_react", ...env }));
+    } catch {}
+  });
   $("chatMsg").onkeydown = e => { if (e.key === "Enter") sendChat(); };
 
   // -------------------- Rich E2EE Expressions (Emojis, Animated Stickers, Animated GIFs & Live Reactions) --------------------
@@ -1695,7 +1827,7 @@ const PQC_MLKEM768 = (() => {
   ];
 
   function appendRichChat(cls, payload, head) {
-    if (!payload.kind || payload.kind === "text") return appendChat(cls, payload.text || "", head);
+    if (!payload.kind || payload.kind === "text") return appendChat(cls, payload.text || "", head, payload.reply || null, payload.senderName || "");
     const log = $("chatLog");
     const div = document.createElement("div"); div.className = "msg " + cls;
     if (head) { const h = document.createElement("div"); h.className = "msg-head"; h.textContent = head; div.appendChild(h); }
@@ -1857,6 +1989,7 @@ const PQC_MLKEM768 = (() => {
     if (pkt.kind === "note" && pkt.text) {
       meetingNotes.push({ id: pkt.id || randomToken(4), from, time: timeStr, text: pkt.text, done: false });
       renderNotes();
+      if (from !== myName) bumpBadge("notes");
       appendChat("system", `📝 ${from} added note: ${pkt.text}`);
     } else if (pkt.kind === "note_toggle") {
       const item = meetingNotes.find(n => n.id === pkt.id);
@@ -1864,6 +1997,7 @@ const PQC_MLKEM768 = (() => {
     } else if (pkt.kind === "poll" && pkt.question && Array.isArray(pkt.options)) {
       meetingPolls.unshift({ id: pkt.id || randomToken(4), from, question: pkt.question, options: pkt.options.slice(0, 6), votes: {} });
       renderPolls();
+      if (from !== myName) bumpBadge("notes");
       appendChat("system", `📊 ${from} launched poll: "${pkt.question}" (open Notes & Polls tab to vote)`);
       showToast(`📊 New poll: ${pkt.question}`);
     } else if (pkt.kind === "poll_vote") {

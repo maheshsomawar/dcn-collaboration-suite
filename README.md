@@ -8,7 +8,7 @@ app_port: 8000
 pinned: false
 ---
 
-# DCN Private Collaboration Suite (v3.7.0)
+# DCN Private Collaboration Suite (v4.1.0)
 
 A **Zero-Storage, Post-Quantum End-to-End Encrypted (ML-KEM-768 + AES-256-GCM)** communication suite supporting both **long-distance Internet WebRTC / Installable PWA** (browser, Android, iOS, macOS, Windows) and **multi-gigabit TLS 1.3 LAN** (desktop) for **1080p60 video meetings, encrypted chat, live meeting notes/polls, and high-speed file transfers**.
 

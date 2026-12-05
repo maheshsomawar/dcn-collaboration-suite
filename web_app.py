@@ -172,7 +172,7 @@ class AppFirewall:
 
 app = FastAPI(
     title="DCN Zero-Storage Post-Quantum E2EE Collaboration Suite",
-    version="4.0.1",
+    version="4.1.0",
     docs_url="/docs" if ENABLE_DOCS else None,
     redoc_url="/redoc" if ENABLE_DOCS else None,
     openapi_url="/openapi.json" if ENABLE_DOCS else None,
