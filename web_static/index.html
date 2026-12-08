@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
-  <meta name="theme-color" content="#c85a32" />
   <meta name="apple-mobile-web-app-title" content="DCN Suite" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>DCN Private Suite — Zero-Storage E2EE Video, Chat &amp; Files</title>
@@ -14,366 +13,7 @@
 <meta property="og:description" content="AES-256-GCM end-to-end encrypted video, chat &amp; direct file transfers. Zero server storage — export directly to your device before leaving." />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c85a32'/%3E%3Cpath d='M22 30v-6a10 10 0 0 1 20 0v6h3a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V33a3 3 0 0 1 3-3h3zm5 0h10v-6a5 5 0 0 0-10 0v6z' fill='%23faf7f2'/%3E%3C/svg%3E" />
-<style>
-  /* ---------- HUMAN EDITORIAL DESIGN SYSTEM (WARM PAPER & INK) ---------- */
-  :root, [data-theme="linen"] {
-    --bg: #f6f3ee;
-    --bg-grad: radial-gradient(1200px 600px at 10% -10%, rgba(184, 74, 39, 0.045), transparent 60%);
-    --sidebar: #efeae2;
-    --panel: #ffffff;
-    --panel2: #f3efe8;
-    --border: #e3dcd0;
-    --border-strong: #d3c9b8;
-    --text: #1c1917;
-    --muted: #6c645b;
-    --accent: #b84a27;
-    --accent2: #245c47;
-    --accent-dk: #1c1917;
-    --accent-hover: #2e2925;
-    --ok: #245c47;
-    --warn: #a15c07;
-    --bad: #b91c1c;
-    --private: #fbf4ef;
-    --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
-    --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
-  }
-  [data-theme="ink"] {
-    --bg: #141311;
-    --bg-grad: radial-gradient(1000px 500px at 85% -10%, rgba(217, 119, 87, 0.06), transparent 60%);
-    --sidebar: #1a1816;
-    --panel: #1f1d1a;
-    --panel2: #282521;
-    --border: #312d28;
-    --border-strong: #433d36;
-    --text: #f3efe8;
-    --muted: #a1988d;
-    --accent: #d97757;
-    --accent2: #6eb396;
-    --accent-dk: #f3efe8;
-    --accent-hover: #e2dcd2;
-    --ok: #5ea98a;
-    --warn: #e0a040;
-    --bad: #e06c6c;
-    --private: rgba(217, 119, 87, 0.12);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
-  }
-  [data-theme="sage"] {
-    --bg: #f2f5f2;
-    --bg-grad: radial-gradient(1000px 500px at 15% -10%, rgba(36, 92, 71, 0.055), transparent 60%);
-    --sidebar: #e7ede7;
-    --panel: #ffffff;
-    --panel2: #edf2ed;
-    --border: #d7e0d7;
-    --border-strong: #c2cfc2;
-    --text: #16211c;
-    --muted: #586960;
-    --accent: #245c47;
-    --accent2: #2b6cb0;
-    --accent-dk: #1b4736;
-    --accent-hover: #143629;
-    --ok: #245c47;
-    --warn: #a15c07;
-    --bad: #b91c1c;
-    --private: #edf6f1;
-    --shadow-sm: 0 1px 2px rgba(22, 33, 28, 0.04);
-    --shadow-md: 0 8px 24px rgba(22, 33, 28, 0.06);
-  }
-  [data-theme="slate"] {
-    --bg: #f8fafc;
-    --bg-grad: none;
-    --sidebar: #f1f5f9;
-    --panel: #ffffff;
-    --panel2: #f1f5f9;
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --text: #0f172a;
-    --muted: #64748b;
-    --accent: #2563eb;
-    --accent2: #0f766e;
-    --accent-dk: #0f172a;
-    --accent-hover: #1e293b;
-    --ok: #15803d;
-    --warn: #b45309;
-    --bad: #b91c1c;
-    --private: #eff6ff;
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
-  }
-  [data-theme="sand"] {
-    --bg: #f9f5ef;
-    --bg-grad: none;
-    --sidebar: #f1e9dd;
-    --panel: #fffdf9;
-    --panel2: #f4ede2;
-    --border: #e4d9c8;
-    --border-strong: #d4c4ac;
-    --text: #27201a;
-    --muted: #76675a;
-    --accent: #9a3412;
-    --accent2: #115e59;
-    --accent-dk: #9a3412;
-    --accent-hover: #7c2d12;
-    --ok: #15803d;
-    --warn: #a15c07;
-    --bad: #b91c1c;
-    --private: #fdf2ea;
-    --shadow-sm: 0 1px 2px rgba(39, 32, 26, 0.04);
-    --shadow-md: 0 8px 24px rgba(39, 32, 26, 0.06);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
-  body { background: var(--bg); background-image: var(--bg-grad); color: var(--text); height: 100vh; height: 100dvh; overflow: hidden; padding-top: env(safe-area-inset-top); -webkit-font-smoothing: antialiased; transition: background 0.25s ease, color 0.2s ease; }
-
-  h1, h2, .modal h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 700; letter-spacing: -0.02em; }
-
-  /* Tactile, quiet buttons (zero neon glow) */
-  button { cursor: pointer; border: 1px solid var(--border); border-radius: 9px; padding: 8px 14px; font-weight: 600; font-size: 0.85rem; background: var(--panel); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow-sm); transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease; }
-  button:hover:not(:disabled) { background: var(--panel2); border-color: var(--border-strong); }
-  button:active:not(:disabled) { transform: scale(0.985); }
-  button:disabled { opacity: 0.42; cursor: not-allowed; }
-  button.primary { background: var(--accent-dk); border-color: var(--accent-dk); color: #fff; }
-  [data-theme="ink"] button.primary { color: #141311; }
-  button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-  button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
-  button.ok:hover:not(:disabled) { filter: brightness(0.93); }
-  button.danger { background: rgba(185, 28, 28, 0.08); border-color: rgba(185, 28, 28, 0.26); color: var(--bad); box-shadow: none; }
-  button.danger:hover:not(:disabled) { background: rgba(185, 28, 28, 0.14); border-color: rgba(185, 28, 28, 0.4); }
-
-  input, select { width: 100%; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 0.89rem; transition: border-color 0.15s, box-shadow 0.15s; }
-  input::placeholder { color: var(--muted); opacity: 0.8; }
-  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184, 74, 39, 0.14); }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  label { display: block; font-size: 0.77rem; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
-
-  .glass { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-  .ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-  /* Theme switcher dots */
-  .theme-bar { display: flex; gap: 6px; align-items: center; }
-  .t-dot { width: 17px; height: 17px; border-radius: 50%; padding: 0; border: 1.5px solid var(--border-strong); cursor: pointer; box-shadow: none; }
-  .t-dot.active { border-color: var(--text); transform: scale(1.14); }
-
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-  .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; animation: pulse 2.4s infinite; }
-
-  /* Toast */
-  #toast { position: fixed; bottom: 20px; right: 20px; background: var(--text); color: var(--bg); padding: 10px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 500; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transform: translateY(8px); transition: all 0.2s ease; z-index: 200; }
-  #toast.show { opacity: 1; transform: translateY(0); }
-
-  /* ---------- LOGIN SCREEN ---------- */
-  #loginScreen { min-height: 100vh; min-height: 100dvh; height: auto; display: flex; align-items: center; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); overflow-y: auto; }
-  .login-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 32px; width: 470px; max-width: 100%; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-md); }
-  .login-top { display: flex; justify-content: space-between; align-items: center; }
-  .logo-lock { display: inline-flex; align-items: center; gap: 11px; }
-  .logo-badge { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: #fff; }
-  .login-card h1 { font-size: 1.48rem; }
-  .login-card .sub { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
-  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 600; background: var(--panel2); color: var(--muted); border: 1px solid var(--border); }
-  .pill.accent { color: var(--text); }
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--panel2); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
-  .tabs button { background: transparent; border: none; color: var(--muted); padding: 7px; box-shadow: none; }
-  .tabs button.active { background: var(--panel); color: var(--text); box-shadow: var(--shadow-sm); }
-  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
-  .mode-btn { padding: 12px; text-align: left; display: block; border: 1.5px solid var(--border); background: var(--panel); border-radius: 11px; box-shadow: none; }
-  .mode-btn.selected { border-color: var(--accent); background: var(--private); }
-  .mode-btn small { display: block; font-weight: 400; color: var(--muted); font-size: 0.74rem; margin-top: 3px; }
-  .invite-banner { background: var(--private); border: 1px solid var(--accent); color: var(--text); padding: 10px 13px; border-radius: 10px; font-size: 0.82rem; display: none; }
-  .err-box { color: var(--bad); font-size: 0.82rem; min-height: 16px; }
-
-  /* ---------- APP SHELL ---------- */
-  #appShell { display: none; height: 100vh; height: 100dvh; width: 100vw; }
-  #appShell.open { display: flex; }
-  .sidebar { width: 276px; background: var(--sidebar); padding: 18px 16px; display: flex; flex-direction: column; border-right: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; gap: 12px; }
-  .room-box { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-sm); }
-  .room-box .rtitle { font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .meta { font-size: 0.74rem; color: var(--muted); word-break: break-word; line-height: 1.4; }
-  .nav { display: flex; flex-direction: column; gap: 4px; }
-  .nav button { width: 100%; justify-content: flex-start; background: transparent; border: 1px solid transparent; padding: 9px 12px; color: var(--muted); font-size: 0.89rem; box-shadow: none; }
-  .nav button:hover { background: rgba(28, 25, 23, 0.04); color: var(--text); border-color: transparent; }
-  .nav button.active { background: var(--panel); border-color: var(--border); color: var(--text); box-shadow: var(--shadow-sm); }
-  .foot-note { margin-top: auto; font-size: 0.73rem; color: var(--muted); line-height: 1.5; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--border); }
-
-  .main { flex: 1; padding: 22px 28px; display: flex; flex-direction: column; overflow: hidden; }
-  .page { display: none; flex-direction: column; height: 100%; gap: 14px; }
-  .page.active { display: flex; }
-  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-  .page-head h2 { font-size: 1.42rem; }
-  .page-head .sub-h { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-
-  /* Chat */
-  .chat-wrap { display: flex; gap: 14px; flex: 1; min-height: 0; }
-  .chat-log { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-  .chat-users { width: 196px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; overflow-y: auto; }
-  .chat-users h3 { font-size: 0.7rem; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
-  .user-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
-  .user-item:hover { background: var(--panel2); }
-  .avatar { width: 25px; height: 25px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .msg { max-width: 74%; padding: 10px 14px; border-radius: 13px; background: var(--panel2); font-size: 0.91rem; line-height: 1.48; border: 1px solid var(--border); }
-  .msg.own { align-self: flex-end; background: var(--accent-dk); color: #fff; border-color: transparent; border-bottom-right-radius: 4px; }
-  [data-theme="ink"] .msg.own { color: #141311; }
-  .msg.private { background: var(--private); border: 1px solid var(--accent); }
-  .msg.system { align-self: center; background: transparent; border: none; color: var(--muted); font-size: 0.79rem; padding: 2px; }
-  .msg.error { align-self: center; background: rgba(185, 28, 28, 0.08); border: 1px solid rgba(185, 28, 28, 0.25); color: var(--bad); font-size: 0.82rem; font-weight: 600; padding: 6px 12px; }
-  .msg.privacy-alert { align-self: center; max-width: 92%; background: rgba(161, 92, 7, 0.1); border: 1px solid rgba(161, 92, 7, 0.32); color: var(--warn); font-size: 0.8rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; text-align: center; }
-  .msg-head { font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
-  .msg.own .msg-head { color: rgba(255, 255, 255, 0.75); text-align: right; }
-  [data-theme="ink"] .msg.own .msg-head { color: rgba(20, 19, 17, 0.7); }
-  .quick-bar { display: flex; gap: 5px; align-items: center; }
-  .emoji-btn { padding: 6px 9px; font-size: 0.92rem; border-radius: 8px; background: var(--panel); box-shadow: none; }
-  .chat-input { display: flex; gap: 8px; align-items: center; position: relative; }
-
-  /* Video */
-  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .toolbar .spacer { flex: 1; }
-  .video-grid { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; overflow-y: auto; align-content: start; }
-  .vtile { position: relative; background: #161513; border-radius: 11px; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--border); }
-  .vtile video, .vtile img { width: 100%; height: 100%; object-fit: cover; background: #161513; }
-  .vtile .vlabel { position: absolute; left: 10px; bottom: 10px; background: rgba(20, 19, 17, 0.78); color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
-
-  /* Files */
-  .dropzone { border: 1.5px dashed var(--border-strong); border-radius: 12px; padding: 20px; text-align: center; background: var(--panel); cursor: pointer; transition: background 0.15s, border-color 0.15s; font-size: 0.87rem; color: var(--muted); }
-  .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--private); color: var(--text); }
-  .table-box { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: auto; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
-  th { background: var(--panel2); color: var(--muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; }
-  td button { white-space: nowrap; }
-
-  /* Modal */
-  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(20, 19, 17, 0.52); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 99; }
-  .modal-bg.open { display: flex; }
-  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; width: 460px; max-width: 92vw; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-md); }
-  .modal h3 { font-size: 1.2rem; }
-  .modal p { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
-  .modal-actions { display: flex; flex-direction: column; gap: 8px; }
-  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
-
-  /* Expression Tray */
-  .expr-pop { display: none; position: absolute; bottom: 52px; right: 0; width: 320px; max-width: 90vw; background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 12px; box-shadow: var(--shadow-md); z-index: 60; }
-  .expr-pop.open { display: block; }
-  .expr-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--panel2); padding: 3px; border-radius: 9px; margin-bottom: 10px; }
-  .expr-tabs button { padding: 6px; font-size: 0.78rem; border: none; background: transparent; color: var(--muted); box-shadow: none; }
-  .expr-tabs button.active { background: var(--panel); color: var(--text); box-shadow: var(--shadow-sm); }
-  .expr-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-height: 175px; overflow-y: auto; }
-  .expr-grid.stickers { grid-template-columns: repeat(2, 1fr); }
-  .expr-item { padding: 6px; border-radius: 8px; background: var(--panel2); text-align: center; cursor: pointer; font-size: 1.25rem; border: 1px solid transparent; }
-  .expr-item:hover { border-color: var(--accent); }
-  .sticker-card { padding: 10px 8px; border-radius: 10px; background: var(--panel2); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.76rem; font-weight: 600; border: 1px solid var(--border); }
-  .sticker-card:hover { border-color: var(--accent); }
-  .sticker-badge { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border-strong); font-weight: 700; font-size: 0.84rem; }
-  .sticker-big { font-size: 2rem; line-height: 1; display: inline-block; }
-  @keyframes bouncePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
-  @keyframes spinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-  @keyframes floatUp { 0% { opacity: 0; transform: translateY(18px) scale(0.8); } 15% { opacity: 1; transform: translateY(0) scale(1.05); } 100% { opacity: 0; transform: translateY(-180px) scale(1.2); } }
-  .anim-bounce { animation: bouncePop 1.3s ease-in-out infinite; }
-  .anim-spin { animation: spinSlow 4s linear infinite; }
-  .gif-img { max-width: 210px; max-height: 160px; border-radius: 9px; display: block; margin-top: 4px; }
-
-  /* Floating Live Reactions */
-  #reactLayer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 150; }
-  .float-react { position: absolute; bottom: 84px; font-size: 2rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; animation: floatUp 2.2s cubic-bezier(.2,.8,.2,1) forwards; }
-  .float-react small { font-size: 0.7rem; background: var(--text); color: var(--bg); padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
-
-  /* Progress Bar */
-  .prog-wrap { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
-  .prog-wrap.active { display: block; }
-  .prog-bar-bg { height: 7px; border-radius: 999px; background: var(--panel2); overflow: hidden; margin-top: 6px; }
-  .prog-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.12s linear; }
-
-  /* Notes, Polls & Timer */
-  .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
-  .share-row button { padding: 7px 8px; font-size: 0.78rem; }
-  .timer-pill { display: none; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding: 6px 10px; border-radius: 9px; background: var(--private); border: 1px solid var(--accent); font-size: 0.81rem; font-weight: 700; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .timer-pill.show { display: flex; }
-  .notes-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; flex: 1; min-height: 0; }
-  .notes-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 14px; min-height: 0; overflow: hidden; }
-  .notes-card h3 { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
-  .notes-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-  .note-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--border); font-size: 0.88rem; }
-  .note-row.done span.ntxt { text-decoration: line-through; color: var(--muted); }
-  .poll-card { padding: 13px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
-  .poll-opt { position: relative; overflow: hidden; text-align: left; width: 100%; padding: 8px 12px; border-radius: 9px; background: var(--panel); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; cursor: pointer; box-shadow: none; }
-  .poll-fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(184, 74, 39, 0.14); pointer-events: none; transition: width 0.25s ease; }
-  .poll-opt span { position: relative; z-index: 1; }
-  .rec-active { background: rgba(185, 28, 28, 0.14) !important; color: var(--bad) !important; border-color: var(--bad) !important; }
-  .kbd-hint { font-size: 0.74rem; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
-  .nav-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700; display: none; align-items: center; justify-content: center; }
-  .nav-badge.show { display: inline-flex; }
-  .typing-bar { min-height: 18px; font-size: 0.76rem; color: var(--muted); font-style: italic; padding: 0 4px; }
-  .reply-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; border-radius: 9px; background: var(--panel2); border-left: 3px solid var(--accent); font-size: 0.8rem; color: var(--muted); }
-  .reply-bar.show { display: flex; }
-  .msg-quote { font-size: 0.77rem; padding: 4px 8px; margin-bottom: 5px; border-left: 2.5px solid var(--accent); background: rgba(28, 25, 23, 0.06); border-radius: 5px; opacity: 0.9; }
-  .msg.own .msg-quote { border-left-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.14); }
-  .msg-reply-btn { background: none; border: none; box-shadow: none; padding: 1px 6px; font-size: 0.7rem; color: var(--muted); margin-left: 6px; opacity: 0.7; }
-  .msg-reply-btn:hover { opacity: 1; background: transparent; text-decoration: underline; }
-  .msg.own .msg-reply-btn { color: rgba(255,255,255,0.8); }
-  .chat-search { width: 170px; padding: 6px 10px; font-size: 0.8rem; }
-  .reconn-banner { display: none; padding: 7px 12px; border-radius: 9px; background: rgba(161, 92, 7, 0.12); border: 1px solid rgba(161, 92, 7, 0.35); color: var(--warn); font-size: 0.8rem; font-weight: 600; text-align: center; }
-  .reconn-banner.show { display: block; }
-
-  /* Mobile Room Drawer Toggle */
-  .mob-top-bar { display: none; }
-
-  @media (max-width: 1100px) and (min-width: 861px) {
-    .sidebar { width: 242px; padding: 14px; }
-    .main { padding: 16px 18px; }
-    .chat-users { width: 165px; }
-  }
-
-  @media (max-width: 900px) {
-    .notes-grid { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 860px) {
-    body { overflow: hidden; }
-    .login-card { padding: 22px; border-radius: 15px; gap: 12px; }
-    .login-card h1 { font-size: 1.28rem; }
-    input, select { font-size: 16px; min-height: 44px; }
-    button { min-height: 40px; }
-    #appShell.open { flex-direction: column; height: 100dvh; overflow: hidden; }
-    .sidebar { width: 100%; padding: 10px 12px; gap: 8px; border-right: none; border-bottom: 1px solid var(--border); flex-shrink: 0; overflow: visible; }
-    .sidebar .room-box { padding: 10px 12px; gap: 4px; }
-    .sidebar .foot-note { display: none; }
-    .sidebar.mob-collapsed .room-box, .sidebar.mob-collapsed #leaveBtn { display: none; }
-    .mob-top-bar { display: flex; align-items: center; gap: 8px; }
-    .mob-top-bar button { padding: 5px 10px; min-height: 32px; font-size: 0.76rem; }
-    .nav { flex-direction: row; gap: 4px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
-    .nav button { width: auto; flex: 1 0 auto; justify-content: center; padding: 8px 10px; font-size: 0.8rem; white-space: nowrap; min-height: 38px; }
-    .main { flex: 1; min-height: 0; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); overflow: hidden; }
-    .page { gap: 10px; }
-    .page-head h2 { font-size: 1.12rem; }
-    .page-head .sub-h { font-size: 0.76rem; }
-    .chat-wrap { flex-direction: column-reverse; gap: 8px; }
-    .chat-users { width: 100%; max-height: 60px; padding: 8px 10px; flex-direction: row; align-items: center; gap: 8px; overflow-x: auto; flex-shrink: 0; }
-    .chat-users h3 { margin: 0; white-space: nowrap; }
-    #userList { display: flex; gap: 6px; align-items: center; }
-    .user-item { padding: 4px 8px; white-space: nowrap; background: var(--panel2); }
-    .msg { max-width: 90%; font-size: 0.9rem; }
-    .chat-input { flex-wrap: wrap; gap: 6px; }
-    #chatTarget { width: 100% !important; order: -1; }
-    #chatMsg { flex: 1 1 140px; min-width: 0; }
-    #exprToggleBtn, #sendBtn { padding: 9px 12px; font-size: 0.82rem; }
-    .expr-pop { right: 0; left: 0; width: auto; max-width: 100%; bottom: 56px; }
-    .video-grid { grid-template-columns: 1fr; padding: 8px; gap: 8px; }
-    .toolbar { gap: 6px; }
-    .toolbar button { padding: 8px 10px; font-size: 0.8rem; }
-    .quick-bar { flex-wrap: wrap; }
-    .notes-grid { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .notes-card { overflow: visible; min-height: auto; padding: 14px; }
-    #toast { left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; }
-  }
-
-  @media (max-width: 440px) {
-    .mode-grid { grid-template-columns: 1fr; }
-    .login-top { flex-wrap: wrap; gap: 8px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
-</style>
+<link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div id="toast"></div>
@@ -387,15 +27,15 @@
           <div class="logo-badge"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
           <div>
             <h1>DCN Private Suite</h1>
-            <div style="font-size:0.75rem;color:var(--muted)">Global E2EE · Zero Server Storage</div>
+            <div class="brand-sub">Global E2EE · Zero Server Storage</div>
           </div>
         </div>
         <div class="theme-bar" title="Switch color palette">
-          <button type="button" class="t-dot active" data-set-theme="linen" title="Warm Paper" style="background:#f6f3ee"></button>
-          <button type="button" class="t-dot" data-set-theme="ink" title="Charcoal Ink (Dark)" style="background:#1c1917"></button>
-          <button type="button" class="t-dot" data-set-theme="sage" title="Sage Studio" style="background:#245c47"></button>
-          <button type="button" class="t-dot" data-set-theme="slate" title="Crisp Slate" style="background:#2563eb"></button>
-          <button type="button" class="t-dot" data-set-theme="sand" title="Warm Terracotta" style="background:#b84a27"></button>
+          <button type="button" class="t-dot active" data-set-theme="linen" title="Warm Paper"></button>
+          <button type="button" class="t-dot" data-set-theme="ink" title="Charcoal Ink (Dark)"></button>
+          <button type="button" class="t-dot" data-set-theme="sage" title="Sage Studio"></button>
+          <button type="button" class="t-dot" data-set-theme="slate" title="Crisp Slate"></button>
+          <button type="button" class="t-dot" data-set-theme="sand" title="Warm Terracotta"></button>
         </div>
       </div>
 
@@ -435,7 +75,7 @@
         </div>
       </div>
 
-      <div id="joinFields" style="display:none">
+      <div id="joinFields">
         <label for="joinRoom">Room Code</label>
         <input id="joinRoom" placeholder="e.g. dcn-8f3a92" maxlength="32" />
         <label for="joinPass">Optional Room Passcode (leave blank for instant ML-KEM-768 PQC)</label>
@@ -448,23 +88,23 @@
       </div>
 
       <div id="loginErr" class="err-box"></div>
-      <button id="enterBtn" class="primary" style="width:100%;padding:12px;font-size:0.94rem">Create Room &amp; Copy Invite Link</button>
-      <button type="button" id="installPwaBtn" style="width:100%;display:none;margin-top:2px">📲 Install DCN Suite App (Android / iOS / Desktop)</button>
-      <div style="text-align:center;font-size:0.76rem;color:var(--muted)">Zero cookies · Zero trackers · <a href="/privacy" style="color:var(--accent);text-decoration:none;font-weight:600">Zero-Storage Privacy Policy</a></div>
+      <button id="enterBtn" class="primary">Create Room &amp; Copy Invite Link</button>
+      <button type="button" id="installPwaBtn">📲 Install DCN Suite App (Android / iOS / Desktop)</button>
+      <div class="login-legal">Zero cookies · Zero trackers · <a href="/privacy">Zero-Storage Privacy Policy</a></div>
     </div>
   </section>
 
   <!-- ========== MAIN WORKSPACE ========== -->
   <div id="appShell">
     <aside class="sidebar glass">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div style="display:flex;align-items:center;gap:8px"><strong style="font-size:1rem;display:inline-flex;align-items:center;gap:7px"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> DCN Suite</strong><div class="mob-top-bar"><button type="button" id="mobRoomToggle">Room Info ▾</button></div></div>
+      <div class="sidebar-top">
+        <div class="sidebar-brand"><strong class="brand-name"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> DCN Suite</strong><div class="mob-top-bar"><button type="button" id="mobRoomToggle">Room Info ▾</button></div></div>
         <div class="theme-bar" title="Switch color palette">
-          <button type="button" class="t-dot active" data-set-theme="linen" title="Warm Paper" style="background:#f6f3ee"></button>
-          <button type="button" class="t-dot" data-set-theme="ink" title="Charcoal Ink (Dark)" style="background:#1c1917"></button>
-          <button type="button" class="t-dot" data-set-theme="sage" title="Sage Studio" style="background:#245c47"></button>
-          <button type="button" class="t-dot" data-set-theme="slate" title="Crisp Slate" style="background:#2563eb"></button>
-          <button type="button" class="t-dot" data-set-theme="sand" title="Warm Terracotta" style="background:#b84a27"></button>
+          <button type="button" class="t-dot active" data-set-theme="linen" title="Warm Paper"></button>
+          <button type="button" class="t-dot" data-set-theme="ink" title="Charcoal Ink (Dark)"></button>
+          <button type="button" class="t-dot" data-set-theme="sage" title="Sage Studio"></button>
+          <button type="button" class="t-dot" data-set-theme="slate" title="Crisp Slate"></button>
+          <button type="button" class="t-dot" data-set-theme="sand" title="Warm Terracotta"></button>
         </div>
       </div>
 
@@ -473,14 +113,14 @@
         <div class="meta" id="modeMeta">Mode: -</div>
         <div class="meta" id="netLbl">Network RTT: -</div>
         <div class="meta" id="fpLbl">E2EE Key ID: -</div>
-        <button id="copyInviteBtn" class="primary" style="margin-top:6px;width:100%">Copy Invite Link</button>
+        <button id="copyInviteBtn" class="primary">Copy Invite Link</button>
         <div class="share-row">
           <button type="button" id="calInviteBtn" title="Download Calendar Invite (.ics)"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Calendar</button>
           <button type="button" id="nativeShareBtn" title="Share via WhatsApp / Apps"><svg class="ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
         </div>
         <div id="timerPill" class="timer-pill">
           <span id="timerText">⏱️ 00:00</span>
-          <button type="button" id="timerStopQuick" style="padding:2px 8px;font-size:0.72rem">Stop</button>
+          <button type="button" id="timerStopQuick">Stop</button>
         </div>
       </div>
 
@@ -491,7 +131,7 @@
         <button data-page="notes"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Notes &amp; Polls<span id="badge-notes" class="nav-badge">0</span></button>
       </nav>
 
-      <button id="leaveBtn" class="danger" style="width:100%">Leave Room</button>
+      <button id="leaveBtn" class="danger">Leave Room</button>
 
       <div class="foot-note">
         <strong>Zero-Storage Promise:</strong> Keys live in <code>#fragment</code> (never sent to server). Everything wipes from RAM when you leave unless you save it to your internal storage.
@@ -524,11 +164,11 @@
           </div>
         </div>
         <div id="typingBar" class="typing-bar"></div>
-        <div id="replyBar" class="reply-bar"><span id="replyPreview"></span><button type="button" id="cancelReplyBtn" style="padding:2px 8px;font-size:0.74rem">Cancel</button></div>
+        <div id="replyBar" class="reply-bar"><span id="replyPreview"></span><button type="button" id="cancelReplyBtn">Cancel</button></div>
         <div class="chat-input">
-          <select id="chatTarget" style="width:168px;flex-shrink:0"><option value="">Everyone (Group)</option></select>
+          <select id="chatTarget" aria-label="Chat recipient" title="Chat recipient"><option value="">Everyone (Group)</option></select>
           <input id="chatMsg" placeholder="Write an encrypted message..." />
-          <input id="gifPicker" type="file" accept="image/gif,image/webp" style="display:none" />
+          <input id="gifPicker" type="file" accept="image/gif,image/webp" aria-label="Upload custom GIF or WebP" title="Upload custom GIF or WebP" />
           <button type="button" id="exprToggleBtn" title="Emojis, Stickers &amp; GIFs">✨ Sticker / GIF</button>
           <button id="sendBtn" class="primary">Send</button>
           <div id="exprPop" class="expr-pop glass">
@@ -538,7 +178,7 @@
               <button type="button" data-expr-tab="gif">GIFs</button>
             </div>
             <div id="exprBody" class="expr-grid"></div>
-            <button type="button" id="uploadGifBtn" class="primary" style="width:100%;margin-top:8px;padding:7px;font-size:0.78rem;display:none">Upload Custom .GIF (E2EE)</button>
+            <button type="button" id="uploadGifBtn" class="primary">Upload Custom .GIF (E2EE)</button>
           </div>
         </div>
       </section>
@@ -550,7 +190,7 @@
             <h2>Video Meeting</h2>
             <div class="sub-h" id="meetStatus">Auto-scales 1080p60 (1:1) → 16-peer E2EE SFU · zero server recording</div>
           </div>
-          <select id="qualitySel" style="width:auto">
+          <select id="qualitySel" aria-label="Video quality" title="Video quality">
             <option value="auto" selected>Auto (1080p60 1:1 / Adaptive Group)</option>
             <option value="1080p60">Force 1080p60 Ultra</option>
             <option value="720p30">720p30 HD</option>
@@ -586,8 +226,8 @@
             <div class="sub-h" id="fileStatus">Drag &amp; drop or pick a file — SHA-256 verified, never saved on server</div>
           </div>
           <div class="toolbar">
-            <select id="fileTarget" style="width:170px"><option value="">Everyone (Group)</option></select>
-            <input id="filePicker" type="file" style="display:none" />
+            <select id="fileTarget" aria-label="File recipient" title="File recipient"><option value="">Everyone (Group)</option></select>
+            <input id="filePicker" type="file" aria-label="Choose encrypted file to send" title="Choose encrypted file to send" />
             <button id="sendFileBtn" class="primary">Choose File</button>
             <button id="saveAllFilesBtn" class="ok" disabled>⬇️ Download All Files</button>
           </div>
@@ -596,16 +236,16 @@
           <strong>Drop any file here</strong> to encrypt with AES-256-GCM &amp; stream at high speed (ML-KEM-768 PQC · 48 KB P2P / 192 KB WSS pipelined · 0 bytes stored on server)
         </div>
         <div id="progWrap" class="prog-wrap">
-          <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:600">
+          <div class="prog-head">
             <span id="progText">Transferring...</span>
-            <span id="progSpeed" style="color:var(--accent)">0 MB/s</span>
+            <span id="progSpeed">0 MB/s</span>
           </div>
           <div class="prog-bar-bg"><div id="progFill" class="prog-bar-fill"></div></div>
         </div>
         <div class="table-box glass">
           <table>
             <thead><tr><th>Filename</th><th>From</th><th>Scope</th><th>Size</th><th>SHA-256</th><th>Transport</th><th>Download</th></tr></thead>
-            <tbody id="filesBody"><tr><td colspan="7" style="text-align:center;color:var(--muted);padding:26px">No files received yet — drop a file above or wait for a teammate to share.</td></tr></tbody>
+            <tbody id="filesBody"><tr><td colspan="7" class="empty-cell">No files received yet — drop a file above or wait for a teammate to share.</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -627,12 +267,12 @@
         <div class="notes-grid">
           <div class="notes-card glass">
             <h3>Action Items &amp; Notes</h3>
-            <div style="display:flex;gap:8px">
+            <div class="note-add-row">
               <input id="noteInput" placeholder="Add a decision or action item (Enter to sync)..." />
               <button type="button" id="addNoteBtn" class="primary">Add</button>
             </div>
             <div id="notesList" class="notes-list">
-              <div style="color:var(--muted);font-size:0.84rem;padding:12px">No notes yet — add an agenda item or decision above to sync live with everyone.</div>
+              <div class="empty-hint">No notes yet — add an agenda item or decision above to sync live with everyone.</div>
             </div>
             <div class="kbd-hint">Shortcuts: <strong>M</strong> Mute · <strong>V</strong> Video · <strong>H</strong> Raise Hand · Hold <strong>Space</strong> Push-to-Talk</div>
           </div>
@@ -642,7 +282,7 @@
             <input id="pollOpts" placeholder="Options comma-separated (Yes, Needs Review, Discuss)" />
             <button type="button" id="createPollBtn" class="primary">Create Poll</button>
             <div id="pollsList" class="notes-list">
-              <div style="color:var(--muted);font-size:0.84rem;padding:12px">Launch a 1-tap poll to get instant decisions without talking over each other.</div>
+              <div class="empty-hint">Launch a 1-tap poll to get instant decisions without talking over each other.</div>
             </div>
           </div>
         </div>
@@ -655,7 +295,7 @@
     <div class="modal glass">
       <h3>Save Your Data Before Leaving?</h3>
       <p>This website saves <strong>zero data</strong> on its server. Export your encrypted session directly to your device's internal storage before memory is wiped.</p>
-      <p id="leaveSummary" style="color:var(--text);font-weight:600"></p>
+      <p id="leaveSummary"></p>
       <div class="modal-actions">
         <button id="modalSaveMinutes" class="primary">Save Full Meeting Minutes (.md) — Notes, Polls &amp; Chat</button>
         <button id="modalSaveChatTxt" class="primary">Save Chat Transcript (.txt) to Internal Storage</button>

@@ -210,7 +210,7 @@ class BodyLimitMiddleware:
 
 app.add_middleware(BodyLimitMiddleware, max_bytes=MAX_HTTP_BODY_BYTES)
 app.add_middleware(GZipMiddleware, minimum_size=512)
-_INDEX_CACHE: Optional[str] = None
+_STATIC_CACHE: Dict[str, str] = {}
 firewall = AppFirewall()
 
 
@@ -493,15 +493,26 @@ class SessionReq(BaseModel):
     code: str = ""
 
 
+def _read_static_text(filename: str, missing_detail: str) -> str:
+    if filename not in _STATIC_CACHE:
+        path = WEB_STATIC / filename
+        if not path.is_file():
+            raise HTTPException(status_code=404, detail=missing_detail)
+        _STATIC_CACHE[filename] = path.read_text(encoding="utf-8")
+    return _STATIC_CACHE[filename]
+
+
 @app.get("/", response_class=HTMLResponse)
 def index():
-    global _INDEX_CACHE
-    if _INDEX_CACHE is None:
-        html_file = WEB_STATIC / "index.html"
-        if not html_file.is_file():
-            raise HTTPException(status_code=404, detail="Web UI not found.")
-        _INDEX_CACHE = html_file.read_text(encoding="utf-8")
-    return HTMLResponse(_INDEX_CACHE)
+    return HTMLResponse(_read_static_text("index.html", "Web UI not found."))
+
+
+@app.get("/styles.css")
+def styles_css():
+    return Response(
+        content=_read_static_text("styles.css", "Stylesheet not found."),
+        media_type="text/css; charset=utf-8",
+    )
 
 
 @app.exception_handler(404)

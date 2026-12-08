@@ -293,6 +293,10 @@ class TestZeroStorageE2EEWebPlatform(unittest.TestCase):
         self.assertEqual(rz.status_code, 200)
         self.assertEqual(rz.headers.get("content-encoding"), "gzip")
         self.assertIn("Room Not Found", r404.text)
+        css = self.client.get("/styles.css")
+        self.assertEqual(css.status_code, 200)
+        self.assertIn("text/css", css.headers["content-type"])
+        self.assertIn("-webkit-backdrop-filter", css.text)
 
         s1 = self.client.post("/api/session", json={"room": "alpha", "username": "Alice", "code": ""}).json()
         s2 = self.client.post("/api/session", json={"room": "alpha", "username": "Alice", "code": ""}).json()
